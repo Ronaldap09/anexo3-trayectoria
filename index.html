@@ -76,7 +76,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     label.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
-    input[type="text"], input[type="number"], textarea, select {
+    input[type="text"], input[type="number"], input[type="password"], textarea, select {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid var(--border);
@@ -115,7 +115,6 @@
       <div class="tabs">
         <button type="button" id="tabForm" onclick="switchTab('form')">Formulario (Padres / Estudiantes)</button>
         <button type="button" class="secondary" id="tabAdmin" onclick="switchTab('admin')">Panel Administrador</button>
-        
       </div>
       <div style="font-size:12.5px; color:var(--muted);">Año Escolar 2026</div>
     </div>
@@ -129,7 +128,7 @@
       </div>
 
       <div class="notice">
-        <strong>Privacidad:</strong> Responda con sinceridad. Si su docente configuró enlace de envío automático, los datos se enviarán directamente a su registro; además puede descargar una copia al finalizar.
+        <strong>Privacidad:</strong> Responda con sinceridad. Los datos se enviarán directamente al registro de su docente; además puede descargar una copia al finalizar.
       </div>
 
       <form id="fichaForm" onsubmit="handleSubmit(event)">
@@ -355,10 +354,11 @@
     const WEBHOOK_KEY = 'anexo3_webhook_url';
     const ADMIN_PASS = 'docente2026'; // Cámbiala antes de publicar
 
-    // URL fija opcional (si quieres que ya venga cargada en todos los navegadores)
-    const DEFAULT_WEBHOOK_URL = ''; // Ej: 'https://script.google.com/macros/s/.../exec'
+    // URL fija de tu Google Apps Script
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwo9af7bTKnRd0Oim9VI6i9PzkK8HQvraZtXzBnN-oI22QULNn5p2n7ajoxikLc1zbu/exec';
 
     let cloudRecords = [];
+    let lastSubmittedRecord = null;
 
     function getWebhookUrl() {
       const input = document.getElementById('webhookUrl');
@@ -480,20 +480,54 @@
       };
     }
 
+    function showSuccessModal(data, cloudOk) {
+      lastSubmittedRecord = data;
+      const modal = document.getElementById('successModal');
+      const detail = document.getElementById('modalDetail');
+      const nombre = data.nombres_apellidos || 'el estudiante';
+      detail.textContent = cloudOk
+        ? `La ficha de ${nombre} se guardó y envió correctamente al registro.`
+        : `La ficha de ${nombre} se guardó en este dispositivo (revise la conexión con Google Sheets).`;
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function closeSuccessModal(resetForm) {
+      const modal = document.getElementById('successModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+      if (resetForm) {
+        document.getElementById('fichaForm').reset();
+        document.getElementById('formStatus').textContent = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     async function handleSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('fichaForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById('formStatus');
       const data = collectFormData();
+
       if (!data.vive_con) {
         alert('Seleccione al menos una opción en "El estudiante vive con".');
         return;
       }
 
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+      }
+      statusEl.style.color = '#1b4f72';
+      statusEl.textContent = 'Enviando ficha, por favor espere...';
+
       const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       records.unshift(data);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 
-      const statusEl = document.getElementById('formStatus');
       const webhook = getWebhookUrl();
+      let cloudOk = false;
 
       if (webhook) {
         try {
@@ -503,16 +537,26 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(data)
           });
+          cloudOk = true;
           statusEl.style.color = '#15803d';
-          statusEl.textContent = 'Ficha guardada y enviada a Google Sheets.';
+          statusEl.textContent = '¡Ficha enviada con satisfacción!';
         } catch (err) {
+          cloudOk = false;
           statusEl.style.color = '#b45309';
-          statusEl.textContent = 'Ficha guardada en este dispositivo (no se pudo confirmar envío a Google Sheets).';
+          statusEl.textContent = 'Guardado localmente; no se pudo confirmar el envío a Google Sheets.';
         }
       } else {
-        statusEl.style.color = '#15803d';
-        statusEl.textContent = 'Ficha guardada. Puede descargar su copia en Word o PDF.';
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = 'Guardado solo en este navegador (falta configurar el Webhook).';
       }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Guardar y enviar ficha';
+      }
+
+      form.reset();
+      showSuccessModal(data, cloudOk);
     }
 
     function escapeHtml(s) {
@@ -664,5 +708,22 @@
       }
     }
   </script>
+
+  <!-- MODAL DE CONFIRMACIÓN PARA PADRES -->
+  <div id="successModal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:9999;">
+    <div style="background:#fff; max-width:460px; width:100%; border-radius:14px; padding:24px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.2);">
+      <div style="font-size:44px; line-height:1; margin-bottom:10px;">✅</div>
+      <h2 style="margin:0 0 8px; background:none; border:none; padding:0; color:#15803d; font-size:20px;">
+        ¡Ficha enviada con satisfacción!
+      </h2>
+      <p id="modalDetail" style="color:#334155; font-size:14px; margin:0 0 18px;">
+        El Anexo N° 3 del estudiante fue registrado correctamente.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button type="button" class="success" onclick="closeSuccessModal(true)">Llenar otra ficha</button>
+        <button type="button" class="secondary" onclick="closeSuccessModal(false)">Cerrar</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
