@@ -115,6 +115,7 @@
       <div class="tabs">
         <button type="button" id="tabForm" onclick="switchTab('form')">Formulario (Padres / Estudiantes)</button>
         <button type="button" class="secondary" id="tabAdmin" onclick="switchTab('admin')">Panel Administrador</button>
+        
       </div>
       <div style="font-size:12.5px; color:var(--muted);">Año Escolar 2026</div>
     </div>
@@ -329,6 +330,7 @@
 
         <div class="actions" style="margin-bottom:14px;">
           <button type="button" class="secondary" onclick="exportCSV()">Exportar resumen CSV</button>
+          <button type="button" class="secondary" onclick="loadFromSheetsAndRender()">Actualizar desde Sheets</button>
           <button type="button" class="warn" onclick="clearAllRecords()">Borrar registros locales</button>
         </div>
 
@@ -353,6 +355,17 @@
     const WEBHOOK_KEY = 'anexo3_webhook_url';
     const ADMIN_PASS = 'docente2026'; // Cámbiala antes de publicar
 
+    // URL fija opcional (si quieres que ya venga cargada en todos los navegadores)
+    const DEFAULT_WEBHOOK_URL = ''; // Ej: 'https://script.google.com/macros/s/.../exec'
+
+    let cloudRecords = [];
+
+    function getWebhookUrl() {
+      const input = document.getElementById('webhookUrl');
+      const fromInput = input ? input.value.trim() : '';
+      return fromInput || localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL;
+    }
+
     function switchTab(tab) {
       const isForm = tab === 'form';
       document.getElementById('viewForm').classList.toggle('hidden', !isForm);
@@ -360,7 +373,7 @@
       document.getElementById('tabForm').classList.toggle('secondary', !isForm);
       document.getElementById('tabAdmin').classList.toggle('secondary', isForm);
       if (!isForm && !document.getElementById('adminContent').classList.contains('hidden')) {
-        renderAdminTable();
+        loadFromSheetsAndRender();
       }
     }
 
@@ -369,15 +382,67 @@
       if (val === ADMIN_PASS) {
         document.getElementById('adminLock').classList.add('hidden');
         document.getElementById('adminContent').classList.remove('hidden');
-        document.getElementById('webhookUrl').value = localStorage.getItem(WEBHOOK_KEY) || '';
-        renderAdminTable();
+        const savedWebhook = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL;
+        document.getElementById('webhookUrl').value = savedWebhook;
+        loadFromSheetsAndRender();
       } else {
         alert('Clave incorrecta.');
       }
     }
 
     function saveWebhook() {
-      localStorage.setItem(WEBHOOK_KEY, document.getElementById('webhookUrl').value.trim());
+      const url = document.getElementById('webhookUrl').value.trim();
+      localStorage.setItem(WEBHOOK_KEY, url);
+      loadFromSheetsAndRender();
+    }
+
+    async function fetchRecordsFromSheets() {
+      const webhook = getWebhookUrl();
+      if (!webhook) return null;
+
+      const sep = webhook.includes('?') ? '&' : '?';
+      const response = await fetch(`${webhook}${sep}t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (!data.ok || !Array.isArray(data.records)) {
+        throw new Error(data.error || 'Respuesta inválida de Apps Script');
+      }
+
+      return data.records;
+    }
+
+    async function loadFromSheetsAndRender() {
+      const tbody = document.getElementById('adminTableBody');
+      const webhook = getWebhookUrl();
+      const localRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      if (!webhook) {
+        cloudRecords = localRecords;
+        renderAdminTable('Mostrando registros locales (configura la URL del Webhook para ver los de Google Sheets).');
+        return;
+      }
+
+      tbody.innerHTML = '<tr><td colspan="5">Cargando fichas desde Google Sheets...</td></tr>';
+
+      try {
+        const remoteRecords = await fetchRecordsFromSheets();
+        cloudRecords = remoteRecords;
+        renderAdminTable(`Sincronizado con Google Sheets (${remoteRecords.length} fichas).`);
+      } catch (err) {
+        cloudRecords = localRecords;
+        renderAdminTable(`No se pudo leer Google Sheets (${err.message}). Mostrando copia local.`);
+      }
+    }
+
+    function getActiveRecords() {
+      return cloudRecords.length ? cloudRecords : JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     }
 
     function collectFormData() {
@@ -428,21 +493,21 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 
       const statusEl = document.getElementById('formStatus');
-      const webhook = localStorage.getItem(WEBHOOK_KEY);
+      const webhook = getWebhookUrl();
 
       if (webhook) {
         try {
           await fetch(webhook, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(data)
           });
           statusEl.style.color = '#15803d';
-          statusEl.textContent = 'Ficha guardada localmente y enviada al registro en la nube.';
+          statusEl.textContent = 'Ficha guardada y enviada a Google Sheets.';
         } catch (err) {
           statusEl.style.color = '#b45309';
-          statusEl.textContent = 'Ficha guardada en este dispositivo (no se pudo confirmar envío a la nube).';
+          statusEl.textContent = 'Ficha guardada en este dispositivo (no se pudo confirmar envío a Google Sheets).';
         }
       } else {
         statusEl.style.color = '#15803d';
@@ -450,8 +515,16 @@
       }
     }
 
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function buildWordHTML(d) {
-      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const esc = escapeHtml;
       return `
         <html xmlns:o="urn:schemas-microsoft-com:office:office"
               xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -501,7 +574,7 @@
       const blob = new Blob(['\ufeff', buildWordHTML(d)], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const cleanName = (d.nombres_apellidos || 'estudiante').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const cleanName = String(d.nombres_apellidos || 'estudiante').replace(/[^a-zA-Z0-9_-]+/g, '_');
       a.href = url;
       a.download = `ANEXO3_${cleanName}.doc`;
       a.click();
@@ -517,40 +590,51 @@
       downloadWordFromData(data);
     }
 
-    function renderAdminTable() {
+    function renderAdminTable(statusText = '') {
       const q = (document.getElementById('searchInput').value || '').toLowerCase();
-      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const records = getActiveRecords();
       const tbody = document.getElementById('adminTableBody');
       const filtered = records.filter(r =>
-        (r.nombres_apellidos || '').toLowerCase().includes(q) ||
-        (r.dni || '').toLowerCase().includes(q) ||
-        (r.grado_cursado || '').toLowerCase().includes(q)
+        String(r.nombres_apellidos || '').toLowerCase().includes(q) ||
+        String(r.dni || '').toLowerCase().includes(q) ||
+        String(r.grado_cursado || '').toLowerCase().includes(q)
       );
 
-      tbody.innerHTML = filtered.map(r => `
-        <tr>
-          <td>${r.fecha}</td>
-          <td>${r.dni || '-'}</td>
-          <td>${r.nombres_apellidos}</td>
-          <td>${r.grado_cursado}</td>
-          <td>
-            <button type="button" class="secondary" onclick='downloadById("${r.id}")'>Word</button>
-            <button type="button" class="secondary" onclick='printById("${r.id}")'>PDF</button>
-          </td>
-        </tr>
-      `).join('') || '<tr><td colspan="5">Sin registros aún.</td></tr>';
+      const statusRow = statusText
+        ? `<tr><td colspan="5" style="background:#f8fafc; color:#475569; font-size:12.5px;">${escapeHtml(statusText)}</td></tr>`
+        : '';
+
+      const rowsHtml = filtered.map((r, idx) => {
+        const key = String(r.id || idx);
+        return `
+          <tr>
+            <td>${escapeHtml(r.fecha)}</td>
+            <td>${escapeHtml(r.dni || '-')}</td>
+            <td>${escapeHtml(r.nombres_apellidos)}</td>
+            <td>${escapeHtml(r.grado_cursado)}</td>
+            <td>
+              <button type="button" class="secondary" data-action="word" data-key="${escapeHtml(key)}">Word</button>
+              <button type="button" class="secondary" data-action="pdf" data-key="${escapeHtml(key)}">PDF</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="5">Sin registros aún.</td></tr>';
+
+      tbody.innerHTML = statusRow + rowsHtml;
+
+      tbody.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          const key = btn.dataset.key;
+          const rec = records.find((item, i) => String(item.id || i) === key);
+          if (!rec) return;
+          if (action === 'word') downloadWordFromData(rec);
+          if (action === 'pdf') printRecord(rec);
+        });
+      });
     }
 
-    function downloadById(id) {
-      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      const rec = records.find(r => r.id === id);
-      if (rec) downloadWordFromData(rec);
-    }
-
-    function printById(id) {
-      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      const rec = records.find(r => r.id === id);
-      if (!rec) return;
+    function printRecord(rec) {
       const w = window.open('', '_blank');
       w.document.write(buildWordHTML(rec));
       w.document.close();
@@ -559,10 +643,10 @@
     }
 
     function exportCSV() {
-      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const records = getActiveRecords();
       if (!records.length) return alert('No hay registros.');
       const headers = Object.keys(records[0]);
-      const rows = records.map(r => headers.map(h => `"${String(r[h] || '').replace(/"/g,'""')}"`).join(','));
+      const rows = records.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
       const blob = new Blob(['\ufeff' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -573,9 +657,10 @@
     }
 
     function clearAllRecords() {
-      if (confirm('¿Borrar todos los registros guardados en este navegador?')) {
+      if (confirm('¿Borrar los registros guardados en este navegador? (No borra los de Google Sheets)')) {
         localStorage.removeItem(STORAGE_KEY);
-        renderAdminTable();
+        if (!getWebhookUrl()) cloudRecords = [];
+        loadFromSheetsAndRender();
       }
     }
   </script>
