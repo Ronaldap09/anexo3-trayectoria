@@ -6,6 +6,7 @@
   <title>Anexo N° 3 - Ficha de Trayectoria Educativa 2026</title>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root {
       --primary: #1b4f72;
@@ -884,97 +885,179 @@
     function createPdfDocForRecord(d) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-      const margin = 36;
+      const margin = 32;
       const pageW = doc.internal.pageSize.getWidth();
       const maxW = pageW - margin * 2;
-      let y = 44;
+      const sec = normalizeSeccion(pickField(d, ['seccion', 'Seccion', 'SECCION', 'seccion_cursada', 'sec']));
+      const gradoSec = `${d.grado_cursado || ''} ${sec ? 'Sec. ' + sec : ''}`.trim();
 
-      const ensureSpace = (needed = 24) => {
-        if (y + needed > doc.internal.pageSize.getHeight() - 36) {
+      const tableTheme = {
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.5,
+          cellPadding: 4,
+          textColor: [30, 41, 59],
+          lineColor: [71, 85, 105],
+          lineWidth: 0.6
+        },
+        headStyles: {
+          fillColor: [220, 230, 241],
+          textColor: [27, 79, 114],
+          fontStyle: 'bold'
+        },
+        margin: { left: margin, right: margin }
+      };
+
+      const ensureSpaceForBanner = (needed = 38) => {
+        const currentY = (doc.lastAutoTable?.finalY || 54) + 12;
+        if (currentY + needed > doc.internal.pageSize.getHeight() - 32) {
           doc.addPage();
-          y = 44;
+          doc.lastAutoTable = { finalY: 24 };
         }
       };
 
-      const addSectionTitle = (title) => {
-        ensureSpace(30);
-        doc.setFillColor(234, 242, 248);
-        doc.rect(margin, y, maxW, 20, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
-        doc.setTextColor(27, 79, 114);
-        doc.text(title, margin + 6, y + 13.5);
-        y += 28;
-        doc.setTextColor(30, 41, 59);
-      };
-
-      const addKV = (label, value) => {
-        const text = String(value || '—');
-        const splitLines = doc.splitTextToSize(text, maxW - 14);
-        ensureSpace(splitLines.length * 13 + 18);
+      const addBanner = (title) => {
+        ensureSpaceForBanner(38);
+        const y = (doc.lastAutoTable?.finalY || 54) + 12;
+        doc.setFillColor(220, 230, 241);
+        doc.rect(margin, y, maxW, 18, 'F');
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
-        doc.text(`${label}:`, margin + 4, y);
-        y += 12;
-        doc.setFont('helvetica', 'normal');
-        splitLines.forEach(line => {
-          ensureSpace(14);
-          doc.text(line, margin + 10, y);
-          y += 12;
-        });
-        y += 4;
+        doc.setTextColor(27, 79, 114);
+        doc.text(title, margin + 6, y + 12);
+        doc.setTextColor(30, 41, 59);
+        doc.lastAutoTable = { finalY: y + 18 };
       };
 
-      const sec = normalizeSeccion(pickField(d, ['seccion', 'Seccion', 'SECCION', 'seccion_cursada', 'sec']));
-
+      // Encabezado principal
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(13.5);
+      doc.setFontSize(12.5);
       doc.setTextColor(27, 79, 114);
-      doc.text('ANEXO N° 3 - FICHA DE TRAYECTORIA EDUCATIVA 2026', pageW / 2, y, { align: 'center' });
-      y += 22;
+      doc.text('ANEXO N° 3', pageW / 2, 34, { align: 'center' });
+      doc.setFontSize(10.5);
+      doc.text('FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE AÑO 2026', pageW / 2, 49, { align: 'center' });
+      doc.lastAutoTable = { finalY: 54 };
 
-      addSectionTitle('1. DATOS GENERALES');
-      addKV('Nombres y Apellidos', d.nombres_apellidos);
-      addKV('DNI', d.dni);
-      addKV('Edad', d.edad);
-      addKV('Grado / Sección', `${d.grado_cursado || ''} ${sec ? 'Sec. ' + sec : ''}`.trim());
-      addKV('Hermanos / Lugar', `N°: ${d.num_hermanos ?? '—'} | Lugar: ${d.lugar_hermanos ?? '—'}`);
-
-      addSectionTitle('2. ESTUDIANTE Y FAMILIA');
-      addKV('Vive con', `${d.vive_con || '—'} ${d.obs_vive_con ? '(' + d.obs_vive_con + ')' : ''}`);
-      addKV('Participación', `${d.participacion || '—'} ${d.obs_participacion ? '(' + d.obs_participacion + ')' : ''}`);
-      addKV('Comunicación', `${d.comunicacion || '—'} ${d.obs_comunicacion ? '(' + d.obs_comunicacion + ')' : ''}`);
-      addKV('Afectación familiar', `${d.afectacion || '—'} ${d.obs_afectacion ? '(' + d.obs_afectacion + ')' : ''}`);
-      addKV('Apoyo familiar', `${d.apoyo || '—'} ${d.obs_apoyo ? '(' + d.obs_apoyo + ')' : ''}`);
-
-      addSectionTitle('3. ESTUDIANTE');
-      addKV('Fortalezas', d.fortalezas);
-      addKV('Debilidades', d.debilidades);
-      addKV('Relación con compañeros', d.relacion_companeros);
-
-      addSectionTitle('4. ASISTENCIA Y PUNTUALIDAD');
-      addKV('Asistencia', `${d.asistencia || '—'} - ${d.desc_asistencia || ''}`);
-      addKV('Puntualidad', `${d.puntualidad || '—'} - ${d.desc_puntualidad || ''}`);
-      addKV('Justificación', `${d.justificacion || '—'} - ${d.desc_justificacion || ''}`);
-
-      addSectionTitle('5. APRENDIZAJE Y CONDUCTA');
-      AREA_FIELDS.forEach(k => {
-        if (d[k]) addKV(k.replace('area_', '').toUpperCase(), d[k]);
+      // 1. Datos generales
+      addBanner('DATOS GENERALES');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        body: [
+          [
+            { content: `DNI: ${d.dni || '—'}`, styles: { fontStyle: 'bold' } },
+            { content: `Edad: ${d.edad || '—'}`, styles: { fontStyle: 'bold' } },
+            { content: `Grado / Sección: ${gradoSec || '—'}`, styles: { fontStyle: 'bold' } }
+          ],
+          [{ content: `Nombres y Apellidos: ${d.nombres_apellidos || '—'}`, colSpan: 3 }],
+          [
+            { content: `Número de hermanos: ${d.num_hermanos ?? '—'}`, colSpan: 2 },
+            { content: `Lugar entre hermanos: ${d.lugar_hermanos ?? '—'}` }
+          ]
+        ]
       });
-      addKV('Conducta', `${d.conducta_nota || '—'} - ${d.conducta_descripcion || ''}`);
 
-      addSectionTitle('7. BARRERAS Y APOYOS EDUCATIVOS');
-      addKV('Barrera educativa', d.barrera_educativa);
-      addKV('Apoyo educativo', d.apoyo_educativo);
+      // 2. Estudiante y familia
+      addBanner('ESTUDIANTE Y FAMILIA');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        head: [['Ítems', 'Alternativas', 'Observaciones']],
+        body: [
+          ['El estudiante vive con', d.vive_con || '—', d.obs_vive_con || ''],
+          ['Participación de la familia', d.participacion || '—', d.obs_participacion || ''],
+          ['Comunicación fluida docente–familia', d.comunicacion || '—', d.obs_comunicacion || ''],
+          ['Situación familiar afectó desenvolvimiento', d.afectacion || '—', d.obs_afectacion || ''],
+          ['Apoyo específico de la familia', d.apoyo || '—', d.obs_apoyo || '']
+        ],
+        columnStyles: { 0: { cellWidth: 185 }, 1: { cellWidth: 195 } }
+      });
 
-      addSectionTitle('8. RECOMENDACIONES PARA EL NUEVO GRADO');
-      addKV('Recomendaciones', d.recomendaciones_nuevo_grado);
+      // 3. Estudiante
+      addBanner('ESTUDIANTE');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        body: [
+          [{ content: `Fortalezas, cualidades o intereses:\n${d.fortalezas || '—'}` }],
+          [{ content: `Debilidades, limitaciones o necesidades:\n${d.debilidades || '—'}` }],
+          [{ content: `Relación con compañeros:\n${d.relacion_companeros || '—'}` }]
+        ]
+      });
+
+      // 4. Estudiante y aprendizaje
+      addBanner('ESTUDIANTE Y APRENDIZAJE');
+      const areasRows = [
+        ['Matemática', d.area_matematica],
+        ['Comunicación', d.area_comunicacion],
+        ['Inglés', d.area_ingles],
+        ['Arte y Cultura', d.area_arte],
+        ['Ciencias Sociales', d.area_ciencias_sociales],
+        ['Desarrollo Personal, Ciudadanía y Cívica (DPCC)', d.area_dpcc],
+        ['Educación Física', d.area_educacion_fisica],
+        ['Educación Religiosa', d.area_educacion_religiosa],
+        ['Ciencia y Tecnología', d.area_ciencia_tecnologia],
+        ['Educación para el Trabajo (EPT)', d.area_ept],
+        ['Personal Social', d.area_personal_social],
+        ['Otras áreas', d.area_otras]
+      ].map(([area, val]) => [area, val || '—']);
+
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        head: [['Áreas', 'Calificación y descripción de los logros obtenidos']],
+        body: areasRows,
+        columnStyles: { 0: { cellWidth: 215 } }
+      });
+
+      // 5. Asistencia y puntualidad
+      addBanner('REPORTE DE ASISTENCIA Y PUNTUALIDAD');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        head: [['Ítems', 'Alternativa', 'Descripción breve']],
+        body: [
+          ['Asiste regularmente', d.asistencia || '—', d.desc_asistencia || ''],
+          ['Llega puntualmente', d.puntualidad || '—', d.desc_puntualidad || ''],
+          ['Justifica faltas o tardanzas', d.justificacion || '—', d.desc_justificacion || '']
+        ],
+        columnStyles: { 0: { cellWidth: 185 }, 1: { cellWidth: 115 } }
+      });
+
+      // 6. Nota de conducta
+      addBanner('NOTA DE CONDUCTA');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        head: [['Nota obtenida', 'Descripción']],
+        body: [[d.conducta_nota || '—', d.conducta_descripcion || '—']],
+        columnStyles: { 0: { cellWidth: 140 } }
+      });
+
+      // 7. Barreras y apoyos educativos
+      addBanner('BARRERAS Y APOYOS EDUCATIVOS');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        body: [
+          [{ content: `Barrera educativa que enfrenta el estudiante:\n${d.barrera_educativa || '—'}` }],
+          [{ content: `Apoyo educativo que requiere el estudiante:\n${d.apoyo_educativo || '—'}` }]
+        ]
+      });
+
+      // 8. Recomendaciones
+      addBanner('RECOMENDACIONES PARA EL NUEVO GRADO');
+      doc.autoTable({
+        ...tableTheme,
+        startY: doc.lastAutoTable.finalY,
+        body: [[{ content: d.recomendaciones_nuevo_grado || '—' }]]
+      });
 
       return doc;
     }
 
     function downloadPdfFromData(d) {
-      if (!window.jspdf?.jsPDF) {
+      if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF.API?.autoTable !== 'function') {
         printRecord(d);
         return;
       }
