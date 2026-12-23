@@ -15,7 +15,7 @@
       --ok: #15803d;
       --warn: #b45309;
     }
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -108,49 +108,6 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .admin-suggest-box {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .suggest-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .chip-btn {
-      border: 1px solid #94a3b8;
-      background: #fff;
-      color: #0f172a;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .chip-btn.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .custom-add-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .custom-add-row input { flex: 1; }
     @media (max-width: 680px) {
       .pair-row { grid-template-columns: 1fr; }
     }
@@ -378,6 +335,7 @@
 
         <h2>ESTUDIANTE (Selección rápida CNEB)</h2>
         <div class="grid-1">
+          <!-- 1. Fortalezas -->
           <div class="cneb-box">
             <div class="cneb-title">1. Fortalezas, cualidades o intereses destacados durante el año escolar *</div>
             <div class="cneb-options" id="opts_fortalezas"></div>
@@ -386,6 +344,7 @@
             </label>
           </div>
 
+          <!-- 2. Debilidades -->
           <div class="cneb-box">
             <div class="cneb-title">2. Debilidades, limitaciones o necesidades identificadas en el estudiante *</div>
             <div class="cneb-options" id="opts_debilidades"></div>
@@ -394,6 +353,7 @@
             </label>
           </div>
 
+          <!-- 3. Relación con compañeros -->
           <div class="cneb-box">
             <div class="cneb-title">3. Descripción de la relación del estudiante con sus compañeros (aula, recreos y actividades) *</div>
             <div class="cneb-options" id="opts_relacion"></div>
@@ -525,7 +485,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE EDICIÓN COMPLETA PARA ADMINISTRADOR -->
+  <!-- MODAL DE EDICIÓN COMPLETA PARA ADMINISTRADOR (ORDEN VERTICAL) -->
   <div id="editModal" class="modal-backdrop hidden">
     <div class="modal-box large">
       <div class="modal-header">
@@ -713,24 +673,48 @@
 
         <h2>5. Estudiante y aprendizaje (Administrador — Todas las áreas)</h2>
         <div class="grid-1">
-          <label class="field">Matemática (calificación y logros) <input type="text" name="area_matematica" /></label>
-          <label class="field">Comunicación (calificación y logros) <input type="text" name="area_comunicacion" /></label>
-          <label class="field">Inglés (calificación y logros) <input type="text" name="area_ingles" /></label>
-          <label class="field">Arte y Cultura (calificación y logros) <input type="text" name="area_arte" /></label>
-          <label class="field">Ciencias Sociales (calificación y logros) <input type="text" name="area_ciencias_sociales" /></label>
-          <label class="field">Desarrollo Personal, Ciudadanía y Cívica - DPCC <input type="text" name="area_dpcc" /></label>
-          <label class="field">Educación Física (calificación y logros) <input type="text" name="area_educacion_fisica" /></label>
-          <label class="field">Educación Religiosa (calificación y logros) <input type="text" name="area_educacion_religiosa" /></label>
-          <label class="field">Ciencia y Tecnología (calificación y logros) <input type="text" name="area_ciencia_tecnologia" /></label>
-          <label class="field">Educación para el Trabajo - EPT <input type="text" name="area_ept" /></label>
-          <label class="field">Personal Social (calificación y logros) <input type="text" name="area_personal_social" /></label>
-          <label class="field">Otras áreas (calificación y logros) <input type="text" name="area_otras" /></label>
+          <label class="field">Matemática (calificación y logros)
+            <input type="text" name="area_matematica" placeholder="Ej. AD / Logró resolver..." />
+          </label>
+          <label class="field">Comunicación (calificación y logros)
+            <input type="text" name="area_comunicacion" />
+          </label>
+          <label class="field">Inglés (calificación y logros)
+            <input type="text" name="area_ingles" />
+          </label>
+          <label class="field">Arte y Cultura (calificación y logros)
+            <input type="text" name="area_arte" />
+          </label>
+          <label class="field">Ciencias Sociales (calificación y logros)
+            <input type="text" name="area_ciencias_sociales" />
+          </label>
+          <label class="field">Desarrollo Personal, Ciudadanía y Cívica - DPCC (calificación y logros)
+            <input type="text" name="area_dpcc" />
+          </label>
+          <label class="field">Educación Física (calificación y logros)
+            <input type="text" name="area_educacion_fisica" />
+          </label>
+          <label class="field">Educación Religiosa (calificación y logros)
+            <input type="text" name="area_educacion_religiosa" />
+          </label>
+          <label class="field">Ciencia y Tecnología (calificación y logros)
+            <input type="text" name="area_ciencia_tecnologia" />
+          </label>
+          <label class="field">Educación para el Trabajo - EPT (calificación y logros)
+            <input type="text" name="area_ept" />
+          </label>
+          <label class="field">Personal Social (calificación y logros)
+            <input type="text" name="area_personal_social" />
+          </label>
+          <label class="field">Otras áreas (calificación y logros)
+            <input type="text" name="area_otras" />
+          </label>
         </div>
 
         <h2>6. Nota de conducta (Administrador)</h2>
         <div class="grid-1">
           <label class="field">Nota obtenida (solo letras: AD, A, B, C)
-            <input type="text" name="conducta_nota" maxlength="2" oninput="onlyLetters(this)" />
+            <input type="text" name="conducta_nota" maxlength="2" placeholder="Ej. AD / A / B" oninput="onlyLetters(this)" />
           </label>
           <label class="field">Descripción de conducta
             <input type="text" name="conducta_descripcion" />
@@ -739,486 +723,659 @@
 
         <h2>7. Barreras y apoyos educativos (Administrador)</h2>
         <div class="grid-1">
-          <div class="admin-suggest-box">
-            <div class="suggest-toolbar">
-              <strong>Barrera educativa que enfrenta el estudiante</strong>
-              <button type="button" class="secondary" onclick="applyAdminSuggestions(true)">Generar / Re-sugerir según ficha</button>
-            </div>
-            <div id="chips_barrera" class="chip-list"></div>
-            <div class="custom-add-row">
-              <input type="text" id="custom_barrera_input" placeholder="Agregar otra barrera educativa..." />
-              <button type="button" class="secondary" onclick="addCustomSuggestion('barrera')">Agregar</button>
-            </div>
-            <textarea name="barrera_educativa" id="edit_barrera_educativa"></textarea>
-          </div>
-
-          <div class="admin-suggest-box">
-            <div class="suggest-toolbar">
-              <strong>Apoyo educativo que requiere el estudiante</strong>
-            </div>
-            <div id="chips_apoyo" class="chip-list"></div>
-            <div class="custom-add-row">
-              <input type="text" id="custom_apoyo_input" placeholder="Agregar otro apoyo educativo..." />
-              <button type="button" class="secondary" onclick="addCustomSuggestion('apoyo')">Agregar</button>
-            </div>
-            <textarea name="apoyo_educativo" id="edit_apoyo_educativo"></textarea>
-          </div>
+          <label class="field">Barrera educativa que enfrenta el estudiante
+            <textarea name="barrera_educativa"></textarea>
+          </label>
+          <label class="field">Apoyo educativo que requiere el estudiante
+            <textarea name="apoyo_educativo"></textarea>
+          </label>
         </div>
 
         <h2>8. Recomendaciones para el nuevo grado (Administrador)</h2>
-        <div class="admin-suggest-box">
-          <div class="suggest-toolbar">
-            <strong>Recomendaciones para el nuevo grado</strong>
-            <button type="button" class="secondary" onclick="applyAdminSuggestions(true)">Re-sugerir recomendaciones</button>
-          </div>
-          <div id="chips_recomendacion" class="chip-list"></div>
-          <div class="custom-add-row">
-            <input type="text" id="custom_recomendacion_input" placeholder="Agregar otra recomendación..." />
-            <button type="button" class="secondary" onclick="addCustomSuggestion('recomendacion')">Agregar</button>
-          </div>
-          <textarea name="recomendaciones" id="edit_recomendaciones"></textarea>
-        </div>
+        <label class="field">Recomendaciones
+          <textarea name="recomendaciones_nuevo_grado"></textarea>
+        </label>
 
         <div class="actions">
-          <button type="submit" class="success">Guardar cambios</button>
+          <button type="submit" id="saveEditBtn" class="success">Guardar cambios en Sheets</button>
+          <button type="button" class="secondary" onclick="downloadEditedWord()">Descargar Word (.doc)</button>
+          <button type="button" class="secondary" onclick="printEditedRecord()">Imprimir / PDF</button>
           <button type="button" class="secondary" onclick="closeEditModal()">Cancelar</button>
         </div>
+        <div id="editStatus" class="status-msg"></div>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "anexo3_trayectoria_2026";
-    const WEBHOOK_KEY = "anexo3_webhook_url_2026";
-    const ADMIN_PASS = "docente2026";
+    const STORAGE_KEY = 'anexo3_registros_2026';
+    const WEBHOOK_KEY = 'anexo3_webhook_url';
+    const ADMIN_PASS = 'docente2026';
+
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwo9af7bTKnRd0Oim9VI6i9PzkK8HQvraZtXzBnN-oI22QULNn5p2n7ajoxikLc1zbu/exec';
 
     const CNEB_OPTIONS = {
       fortalezas: [
-        "Participa activamente y muestra interés por aprender",
-        "Demuestra creatividad, iniciativa o liderazgo positivo",
-        "Resuelve tareas con autonomía y responsabilidad"
+        'Aprende rápido cuando algo le llama la atención.',
+        'Es responsable y cumple con sus tareas.',
+        'Tiene buenas ideas y es creativo.',
+        'Se esfuerza aunque algo le cueste al inicio.',
+        'Sabe organizarse y resolver cosas por su cuenta.'
       ],
       debilidades: [
-        "Requiere refuerzo en comprensión lectora o redacción",
-        "Necesita apoyo para sostener la atención o concentrarse",
-        "Requiere mayor acompañamiento familiar en tareas"
+        'A veces le cuesta concentrarse o se distrae con facilidad.',
+        'Se frustra o se desanima cuando algo no le sale a la primera.',
+        'Deja las tareas para última hora o necesita que le recuerden.',
+        'Le cuesta pedir ayuda cuando no entiende algo.',
+        'A veces le falta confianza para participar o hablar en clase.'
       ],
       relacion: [
-        "Se integra con facilidad y coopera con sus compañeros",
-        "Se comunica mejor en grupos pequeños",
-        "Presenta episodios de conflicto o retraimiento social"
+        'Se lleva bien con la mayoría y respeta a todos.',
+        'Le gusta trabajar en grupo y aportar ideas.',
+        'Es amable, escucha y ayuda cuando alguien lo necesita.',
+        'Es tranquilo; prefiere grupos pequeños o hablar poco.',
+        'A veces tiene roces o discusiones y necesita ayuda para resolverlos.'
       ]
     };
 
-    const SUGGEST_CATALOG = {
-      barrera: [
-        { id: "bar_lect", label: "Dificultad en comprensión lectora o redacción", kw: ["lectura", "comprension", "redaccion", "ortografia", "comunicacion"] },
-        { id: "bar_aten", label: "Dificultad para sostener atención o autorregularse", kw: ["atencion", "concentracion", "distrae", "impulsiv", "tdah"] },
-        { id: "bar_conv", label: "Barrera actitudinal o de convivencia con pares", kw: ["conflicto", "pelea", "aisla", "conducta", "relacion", "b", "c"] },
-        { id: "bar_asis", label: "Inasistencias o tardanzas recurrentes", kw: ["falta", "tardanza", "inasistencia", "asistencia", "casi nunca", "ocasionalmente"] },
-        { id: "bar_fam", label: "Limitado acompañamiento familiar en tareas", kw: ["familia", "apoyo", "no participa", "casi nunca"] }
-      ],
-      apoyo: [
-        { id: "apo_vis", label: "Consignas breves, andamiaje y apoyos visuales", kw: ["lectura", "atencion", "debilidad", "comprension"] },
-        { id: "apo_tut", label: "Tutoría socioemocional y acuerdos de convivencia", kw: ["conducta", "conflicto", "relacion", "b", "c"] },
-        { id: "apo_seg", label: "Seguimiento quincenal de asistencia con familia", kw: ["falta", "tardanza", "asistencia", "familia"] },
-        { id: "apo_lid", label: "Asignar roles positivos según sus fortalezas", kw: ["lider", "creativ", "arte", "deporte", "fortaleza", "ad", "a"] }
-      ],
-      recomendacion: [
-        { id: "rec_diag", label: "Evaluación diagnóstica focalizada al iniciar el grado", kw: ["lectura", "matematica", "debilidad", "b", "c"] },
-        { id: "rec_plan", label: "Plan de tutoría y soporte emocional continuo", kw: ["conducta", "relacion", "familia", "afectacion"] },
-        { id: "rec_acta", label: "Compromiso escrito de asistencia con padres/apoderados", kw: ["falta", "tardanza", "asistencia", "familia"] },
-        { id: "rec_pot", label: "Potenciar logros destacados en proyectos de aula", kw: ["fortaleza", "logro", "destac", "ad", "a"] }
-      ]
-    };
+    const AREA_FIELDS = [
+      'area_matematica',
+      'area_comunicacion',
+      'area_ingles',
+      'area_arte',
+      'area_ciencias_sociales',
+      'area_dpcc',
+      'area_educacion_fisica',
+      'area_educacion_religiosa',
+      'area_ciencia_tecnologia',
+      'area_ept',
+      'area_personal_social',
+      'area_otras'
+    ];
 
-    const adminSuggestState = {
-      selected: { barrera: new Set(), apoyo: new Set(), recomendacion: new Set() },
-      custom:   { barrera: [], apoyo: [], recomendacion: [] }
-    };
+    let cloudRecords = [];
+    let currentEditingRecord = null;
 
     function renderCnebOptions() {
-      Object.entries(CNEB_OPTIONS).forEach(([key, items]) => {
-        const el = document.getElementById("opts_" + key);
-        if (!el) return;
-        el.innerHTML = items.map(txt =>
-          `<label><input type="checkbox" name="cneb_${key}" value="${txt.replace(/"/g, "&quot;")}" /> ${txt}</label>`
-        ).join("");
+      const map = [
+        { key: 'fortalezas', target: 'opts_fortalezas' },
+        { key: 'debilidades', target: 'opts_debilidades' },
+        { key: 'relacion', target: 'opts_relacion' }
+      ];
+      map.forEach(({ key, target }) => {
+        const box = document.getElementById(target);
+        if (!box) return;
+        box.innerHTML = CNEB_OPTIONS[key].map((txt, i) => `
+          <label>
+            <input type="checkbox" name="cneb_${key}" value="${escapeHtml(txt)}" id="cneb_${key}_${i}" />
+            <span>${escapeHtml(txt)}</span>
+          </label>
+        `).join('');
       });
     }
 
-    function onlyDigits(input, maxLen) {
-      input.value = input.value.replace(/\D/g, "").slice(0, maxLen || 8);
+    function composeCnebField(key, extraId) {
+      const checked = Array.from(document.querySelectorAll(`input[name="cneb_${key}"]:checked`))
+        .map(el => el.value.trim());
+      const extra = (document.getElementById(extraId)?.value || '').trim();
+      const parts = [...checked];
+      if (extra) parts.push(`Detalle: ${extra}`);
+      return parts.join(' | ');
     }
 
-    function onlyLetters(input) {
-      input.value = input.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, "");
+    function onlyDigits(el, maxLen = 8) {
+      el.value = el.value.replace(/\D+/g, '').slice(0, maxLen);
     }
 
-    function syncSiblingOrder(numId, placeId) {
-      const numEl = document.getElementById(numId);
-      const placeEl = document.getElementById(placeId);
-      const n = parseInt(numEl.value, 10);
-      placeEl.innerHTML = "";
-      if (Number.isNaN(n)) {
-        placeEl.disabled = true;
-        placeEl.innerHTML = '<option value="">Primero elija N° de hermanos</option>';
+    function onlyLetters(el) {
+      el.value = el.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, '');
+    }
+
+    function syncSiblingOrder(numId, orderId, selectedValue = '') {
+      const numSel = document.getElementById(numId);
+      const orderSel = document.getElementById(orderId);
+      if (!numSel || !orderSel) return;
+
+      const raw = numSel.value;
+      if (raw === '') {
+        orderSel.innerHTML = '<option value="">Primero elija N° de hermanos</option>';
+        orderSel.disabled = true;
+        orderSel.required = false;
         return;
       }
-      placeEl.disabled = false;
-      if (n === 0) {
-        placeEl.innerHTML = '<option value="Único">Único</option>';
+
+      const n = parseInt(raw, 10);
+      if (n <= 0) {
+        orderSel.innerHTML = '<option value="0">0 (No aplica)</option>';
+        orderSel.value = '0';
+        orderSel.disabled = true;
+        orderSel.required = false;
         return;
       }
+
+      orderSel.disabled = false;
+      orderSel.required = true;
+      const options = ['<option value="">Seleccione lugar...</option>'];
       for (let i = 1; i <= n; i++) {
-        placeEl.innerHTML += `<option value="${i}°">${i}°</option>`;
+        options.push(`<option value="${i}">${i}° lugar</option>`);
       }
+      orderSel.innerHTML = options.join('');
+
+      const target = String(selectedValue || orderSel.value || '');
+      if (target && parseInt(target, 10) >= 1 && parseInt(target, 10) <= n) {
+        orderSel.value = target;
+      }
+    }
+
+    function getWebhookUrl() {
+      const input = document.getElementById('webhookUrl');
+      const fromInput = input ? input.value.trim() : '';
+      return fromInput || localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL;
     }
 
     function switchTab(tab) {
-      const isForm = tab === "form";
-      document.getElementById("viewForm").classList.toggle("hidden", !isForm);
-      document.getElementById("viewAdmin").classList.toggle("hidden", isForm);
-      document.getElementById("tabForm").classList.toggle("secondary", !isForm);
-      document.getElementById("tabAdmin").classList.toggle("secondary", isForm);
+      const isForm = tab === 'form';
+      document.getElementById('viewForm').classList.toggle('hidden', !isForm);
+      document.getElementById('viewAdmin').classList.toggle('hidden', isForm);
+      document.getElementById('tabForm').classList.toggle('secondary', !isForm);
+      document.getElementById('tabAdmin').classList.toggle('secondary', isForm);
+      if (!isForm && !document.getElementById('adminContent').classList.contains('hidden')) {
+        loadFromSheetsAndRender();
+      }
     }
 
     function unlockAdmin() {
-      const pass = document.getElementById("adminPass").value;
-      if (pass !== ADMIN_PASS) {
-        alert("Clave incorrecta.");
-        return;
+      const val = document.getElementById('adminPass').value;
+      if (val === ADMIN_PASS) {
+        document.getElementById('adminLock').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        const savedWebhook = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL;
+        document.getElementById('webhookUrl').value = savedWebhook;
+        loadFromSheetsAndRender();
+      } else {
+        alert('Clave incorrecta.');
       }
-      document.getElementById("adminLock").classList.add("hidden");
-      document.getElementById("adminContent").classList.remove("hidden");
-      document.getElementById("webhookUrl").value = localStorage.getItem(WEBHOOK_KEY) || "";
-      renderAdminTable();
     }
 
     function saveWebhook() {
-      localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
+      const url = document.getElementById('webhookUrl').value.trim();
+      localStorage.setItem(WEBHOOK_KEY, url);
+      loadFromSheetsAndRender();
     }
 
-    function getRecords() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch { return []; }
+    async function fetchRecordsFromSheets() {
+      const webhook = getWebhookUrl();
+      if (!webhook) return null;
+
+      const sep = webhook.includes('?') ? '&' : '?';
+      const response = await fetch(`${webhook}${sep}t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!data.ok || !Array.isArray(data.records)) {
+        throw new Error(data.error || 'Respuesta inválida de Apps Script');
+      }
+      return data.records;
     }
 
-    function setRecords(records) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
+    async function loadFromSheetsAndRender() {
+      const tbody = document.getElementById('adminTableBody');
+      const webhook = getWebhookUrl();
+      const localRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 
-    function collectCneb(key, extraId) {
-      const checked = [...document.querySelectorAll(`input[name="cneb_${key}"]:checked`)].map(i => i.value);
-      const extra = (document.getElementById(extraId)?.value || "").trim();
-      return [...checked, ...(extra ? [extra] : [])].join("; ");
-    }
-
-    function handleSubmit(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const viveCon = fd.getAll("vive_con").join(", ");
-      const record = {
-        id: "rec_" + Date.now(),
-        fecha: new Date().toLocaleString("es-PE"),
-        dni: fd.get("dni"),
-        nombres_apellidos: fd.get("nombres_apellidos"),
-        edad: fd.get("edad"),
-        grado_cursado: fd.get("grado_cursado"),
-        seccion: fd.get("seccion"),
-        num_hermanos: fd.get("num_hermanos"),
-        lugar_hermanos: fd.get("lugar_hermanos"),
-        vive_con: viveCon,
-        obs_vive_con: fd.get("obs_vive_con") || "",
-        participacion: fd.get("participacion") || "",
-        obs_participacion: fd.get("obs_participacion") || "",
-        comunicacion: fd.get("comunicacion") || "",
-        obs_comunicacion: fd.get("obs_comunicacion") || "",
-        afectacion: fd.get("afectacion") || "",
-        obs_afectacion: fd.get("obs_afectacion") || "",
-        apoyo: fd.get("apoyo") || "",
-        obs_apoyo: fd.get("obs_apoyo") || "",
-        fortalezas: collectCneb("fortalezas", "extra_fortalezas"),
-        debilidades: collectCneb("debilidades", "extra_debilidades"),
-        relacion_companeros: collectCneb("relacion", "extra_relacion"),
-        asistencia: fd.get("asistencia") || "",
-        desc_asistencia: fd.get("desc_asistencia") || "",
-        puntualidad: fd.get("puntualidad") || "",
-        desc_puntualidad: fd.get("desc_puntualidad") || "",
-        justificacion: fd.get("justificacion") || "",
-        desc_justificacion: fd.get("desc_justificacion") || "",
-        barrera_educativa: "",
-        apoyo_educativo: "",
-        recomendaciones: ""
-      };
-
-      const records = getRecords();
-      records.unshift(record);
-      setRecords(records);
-
-      const webhook = localStorage.getItem(WEBHOOK_KEY);
-      if (webhook) {
-        fetch(webhook, { method: "POST", mode: "no-cors", body: JSON.stringify(record) }).catch(() => {});
+      if (!webhook) {
+        cloudRecords = localRecords;
+        renderAdminTable('Mostrando registros locales (configura la URL del Webhook para ver los de Google Sheets).');
+        return;
       }
 
-      document.getElementById("modalDetail").textContent =
-        `Ficha de ${record.nombres_apellidos} (DNI ${record.dni}) guardada.`;
-      document.getElementById("successModal").classList.remove("hidden");
+      tbody.innerHTML = '<tr><td colspan="5">Cargando fichas desde Google Sheets...</td></tr>';
+
+      try {
+        const remoteRecords = await fetchRecordsFromSheets();
+        cloudRecords = remoteRecords;
+        renderAdminTable(`Sincronizado con Google Sheets (${remoteRecords.length} fichas).`);
+      } catch (err) {
+        cloudRecords = localRecords;
+        renderAdminTable(`No se pudo leer Google Sheets (${err.message}). Mostrando copia local.`);
+      }
+    }
+
+    function getActiveRecords() {
+      return cloudRecords.length ? cloudRecords : JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function collectFormData() {
+      const form = document.getElementById('fichaForm');
+      const fd = new FormData(form);
+      const viveCon = fd.getAll('vive_con');
+      const numH = fd.get('num_hermanos') ?? '';
+      const lugarH = String(numH) === '0' ? '0' : (fd.get('lugar_hermanos') ?? '');
+
+      const fortalezas = composeCnebField('fortalezas', 'extra_fortalezas');
+      const debilidades = composeCnebField('debilidades', 'extra_debilidades');
+      const relacion = composeCnebField('relacion', 'extra_relacion');
+
+      const base = {
+        id: 'F-' + Date.now(),
+        fecha: new Date().toLocaleString('es-PE'),
+        actualizado_en: '',
+        dni: (fd.get('dni') || '').trim(),
+        nombres_apellidos: (fd.get('nombres_apellidos') || '').trim(),
+        edad: fd.get('edad') || '',
+        grado_cursado: (fd.get('grado_cursado') || '').trim(),
+        seccion: (fd.get('seccion') || '').trim(),
+        num_hermanos: numH,
+        lugar_hermanos: lugarH,
+        vive_con: viveCon.join(', '),
+        obs_vive_con: (fd.get('obs_vive_con') || '').trim(),
+        participacion: fd.get('participacion') || '',
+        obs_participacion: (fd.get('obs_participacion') || '').trim(),
+        comunicacion: fd.get('comunicacion') || '',
+        obs_comunicacion: (fd.get('obs_comunicacion') || '').trim(),
+        afectacion: fd.get('afectacion') || '',
+        obs_afectacion: (fd.get('obs_afectacion') || '').trim(),
+        apoyo: fd.get('apoyo') || '',
+        obs_apoyo: (fd.get('obs_apoyo') || '').trim(),
+        fortalezas,
+        debilidades,
+        relacion_companeros: relacion,
+        asistencia: fd.get('asistencia') || '',
+        desc_asistencia: (fd.get('desc_asistencia') || '').trim(),
+        puntualidad: fd.get('puntualidad') || '',
+        desc_puntualidad: (fd.get('desc_puntualidad') || '').trim(),
+        justificacion: fd.get('justificacion') || '',
+        desc_justificacion: (fd.get('desc_justificacion') || '').trim(),
+        conducta_nota: '',
+        conducta_descripcion: '',
+        barrera_educativa: '',
+        apoyo_educativo: '',
+        recomendaciones_nuevo_grado: ''
+      };
+      AREA_FIELDS.forEach(k => { base[k] = ''; });
+      return base;
+    }
+
+    function showSuccessModal(data, cloudOk) {
+      const modal = document.getElementById('successModal');
+      const detail = document.getElementById('modalDetail');
+      const nombre = data.nombres_apellidos || 'el estudiante';
+      detail.textContent = cloudOk
+        ? `La ficha de ${nombre} se guardó y envió correctamente al registro.`
+        : `La ficha de ${nombre} se guardó en este dispositivo (revise la conexión con Google Sheets).`;
+      modal.classList.remove('hidden');
     }
 
     function closeSuccessModal(resetForm) {
-      document.getElementById("successModal").classList.add("hidden");
+      document.getElementById('successModal').classList.add('hidden');
       if (resetForm) {
-        document.getElementById("fichaForm").reset();
-        syncSiblingOrder("formNumHermanos", "formLugarHermanos");
+        document.getElementById('fichaForm').reset();
+        syncSiblingOrder('formNumHermanos', 'formLugarHermanos');
+        document.getElementById('formStatus').textContent = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    function renderAdminTable() {
-      const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
-      const tbody = document.getElementById("adminTableBody");
-      const records = getRecords().filter(r =>
-        !q || [r.dni, r.nombres_apellidos, r.grado_cursado, r.seccion].some(v => String(v || "").toLowerCase().includes(q))
-      );
-
-      tbody.innerHTML = records.map(r => `
-        <tr>
-          <td>${r.fecha || ""}</td>
-          <td>${r.dni || ""}</td>
-          <td>${r.nombres_apellidos || ""}</td>
-          <td>${r.grado_cursado || ""} / ${r.seccion || ""}</td>
-          <td class="actions-inline">
-            <button type="button" class="secondary" onclick="openEditModal('${r.id}')">Editar / Completar</button>
-            <button type="button" class="secondary" onclick="downloadRecordWord('${r.id}')">Word</button>
-          </td>
-        </tr>
-      `).join("") || '<tr><td colspan="5">No hay fichas registradas.</td></tr>';
+    async function postRecordToSheets(payload) {
+      const webhook = getWebhookUrl();
+      if (!webhook) return false;
+      await fetch(webhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return true;
     }
 
-    function openEditModal(id) {
-      const record = getRecords().find(r => r.id === id);
-      if (!record) return;
-      const form = document.getElementById("editForm");
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('fichaForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById('formStatus');
+      const data = collectFormData();
+
+      if (!/^\d{8}$/.test(data.dni)) {
+        alert('El DNI debe tener exactamente 8 números.');
+        return;
+      }
+      if (!data.vive_con) {
+        alert('Seleccione al menos una opción en "El estudiante vive con".');
+        return;
+      }
+      if (!data.fortalezas || !data.debilidades || !data.relacion_companeros) {
+        alert('Seleccione al menos una opción CNEB (o escriba un detalle) en Fortalezas, Debilidades y Relación con compañeros.');
+        return;
+      }
+      const numH = parseInt(data.num_hermanos, 10);
+      const lugH = parseInt(data.lugar_hermanos, 10);
+      if (numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
+        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+      }
+      statusEl.style.color = '#1b4f72';
+      statusEl.textContent = 'Enviando ficha, por favor espere...';
+
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      records.unshift(data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+      let cloudOk = false;
+      try {
+        cloudOk = await postRecordToSheets(data);
+        statusEl.style.color = cloudOk ? '#15803d' : '#b45309';
+        statusEl.textContent = cloudOk
+          ? '¡Ficha enviada con satisfacción!'
+          : 'Guardado solo en este navegador (falta configurar el Webhook).';
+      } catch (err) {
+        cloudOk = false;
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = 'Guardado localmente; no se pudo confirmar el envío a Google Sheets.';
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Guardar y enviar ficha';
+      }
+
       form.reset();
+      syncSiblingOrder('formNumHermanos', 'formLugarHermanos');
+      showSuccessModal(data, cloudOk);
+    }
 
-      Object.entries(record).forEach(([k, v]) => {
-        if (form.elements[k]) form.elements[k].value = v ?? "";
+    function openEditModal(rec) {
+      currentEditingRecord = { ...rec };
+      const form = document.getElementById('editForm');
+      const fields = [
+        'id', 'fecha', 'dni', 'nombres_apellidos', 'edad', 'grado_cursado', 'seccion',
+        'num_hermanos', 'vive_con', 'obs_vive_con',
+        'participacion', 'obs_participacion', 'comunicacion', 'obs_comunicacion',
+        'afectacion', 'obs_afectacion', 'apoyo', 'obs_apoyo',
+        'fortalezas', 'debilidades', 'relacion_companeros',
+        'asistencia', 'desc_asistencia', 'puntualidad', 'desc_puntualidad',
+        'justificacion', 'desc_justificacion',
+        ...AREA_FIELDS,
+        'conducta_nota', 'conducta_descripcion',
+        'barrera_educativa', 'apoyo_educativo',
+        'recomendaciones_nuevo_grado'
+      ];
+      fields.forEach(name => {
+        if (form.elements[name]) {
+          form.elements[name].value = rec[name] ?? '';
+        }
       });
-      syncSiblingOrder("editNumHermanos", "editLugarHermanos");
-      if (record.lugar_hermanos) form.elements.lugar_hermanos.value = record.lugar_hermanos;
-
-      document.getElementById("editMeta").textContent = `ID: ${record.id} | Registro: ${record.fecha || ""}`;
-      document.getElementById("editModal").classList.remove("hidden");
-      initAdminModalSuggestions(record);
+      syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
+      document.getElementById('editMeta').textContent =
+        `ID: ${rec.id || '-'} | Enviado: ${rec.fecha || '-'}${rec.actualizado_en ? ' | Actualizado: ' + rec.actualizado_en : ''}`;
+      document.getElementById('editStatus').textContent = '';
+      document.getElementById('editModal').classList.remove('hidden');
     }
 
     function closeEditModal() {
-      document.getElementById("editModal").classList.add("hidden");
+      document.getElementById('editModal').classList.add('hidden');
+      currentEditingRecord = null;
     }
 
-    function saveEditedRecord(e) {
+    function collectEditFormData() {
+      const form = document.getElementById('editForm');
+      const fd = new FormData(form);
+      const obj = { ...(currentEditingRecord || {}) };
+      for (const [k, v] of fd.entries()) {
+        obj[k] = typeof v === 'string' ? v.trim() : v;
+      }
+      if (String(obj.num_hermanos) === '0') obj.lugar_hermanos = '0';
+      if (!obj.id) obj.id = 'F-' + Date.now();
+      obj.actualizado_en = new Date().toLocaleString('es-PE');
+      return obj;
+    }
+
+    async function saveEditedRecord(e) {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const updated = Object.fromEntries(fd.entries());
-      const records = getRecords().map(r => r.id === updated.id ? { ...r, ...updated } : r);
-      setRecords(records);
-      renderAdminTable();
-      closeEditModal();
-    }
+      const btn = document.getElementById('saveEditBtn');
+      const statusEl = document.getElementById('editStatus');
+      const updated = collectEditFormData();
 
-    function normTxt(v) {
-      return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
-
-    function getEditContextText() {
-      const form = document.getElementById("editForm");
-      if (!form) return "";
-      const names = [
-        "fortalezas", "debilidades", "relacion_companeros",
-        "asistencia", "desc_asistencia", "puntualidad", "desc_puntualidad",
-        "conducta_nota", "conducta_descripcion",
-        "area_matematica", "area_comunicacion", "participacion", "apoyo"
-      ];
-      return normTxt(names.map(n => form.elements[n]?.value || "").join(" "));
-    }
-
-    function applyAdminSuggestions(forceOverwrite = false) {
-      const ctx = getEditContextText();
-      const fieldMap = {
-        barrera: "edit_barrera_educativa",
-        apoyo: "edit_apoyo_educativo",
-        recomendacion: "edit_recomendaciones"
-      };
-
-      Object.keys(SUGGEST_CATALOG).forEach((type) => {
-        adminSuggestState.selected[type].clear();
-        const matches = SUGGEST_CATALOG[type].filter(item =>
-          item.kw.some(k => ctx.includes(normTxt(k)))
-        );
-        const chosen = matches.length ? matches.slice(0, 3) : [SUGGEST_CATALOG[type][0]];
-        chosen.forEach(item => adminSuggestState.selected[type].add(item.id));
-
-        renderSuggestChips(type);
-
-        const ta = document.getElementById(fieldMap[type]);
-        if (ta && (forceOverwrite || !ta.value.trim())) {
-          ta.value = buildTextFromSelection(type);
-        }
-      });
-    }
-
-    function buildTextFromSelection(type) {
-      const catalogItems = SUGGEST_CATALOG[type].filter(i => adminSuggestState.selected[type].has(i.id));
-      const customItems  = adminSuggestState.custom[type].filter(lbl => adminSuggestState.selected[type].has("custom:" + lbl));
-      return [
-        ...catalogItems.map(i => "• " + i.label),
-        ...customItems.map(lbl => "• " + lbl)
-      ].join("\n");
-    }
-
-    function renderSuggestChips(type) {
-      const containerMap = {
-        barrera: "chips_barrera",
-        apoyo: "chips_apoyo",
-        recomendacion: "chips_recomendacion"
-      };
-      const fieldMap = {
-        barrera: "edit_barrera_educativa",
-        apoyo: "edit_apoyo_educativo",
-        recomendacion: "edit_recomendaciones"
-      };
-
-      const box = document.getElementById(containerMap[type]);
-      if (!box) return;
-      box.innerHTML = "";
-
-      const all = [
-        ...SUGGEST_CATALOG[type].map(i => ({ id: i.id, label: i.label })),
-        ...adminSuggestState.custom[type].map(lbl => ({ id: "custom:" + lbl, label: lbl }))
-      ];
-
-      all.forEach((item) => {
-        const active = adminSuggestState.selected[type].has(item.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip-btn" + (active ? " active" : "");
-        btn.textContent = (active ? "✓ " : "+ ") + item.label;
-        btn.onclick = () => {
-          if (active) adminSuggestState.selected[type].delete(item.id);
-          else adminSuggestState.selected[type].add(item.id);
-          renderSuggestChips(type);
-          const ta = document.getElementById(fieldMap[type]);
-          if (ta) ta.value = buildTextFromSelection(type);
-        };
-        box.appendChild(btn);
-      });
-    }
-
-    function addCustomSuggestion(type) {
-      const inputMap = {
-        barrera: "custom_barrera_input",
-        apoyo: "custom_apoyo_input",
-        recomendacion: "custom_recomendacion_input"
-      };
-      const fieldMap = {
-        barrera: "edit_barrera_educativa",
-        apoyo: "edit_apoyo_educativo",
-        recomendacion: "edit_recomendaciones"
-      };
-      const input = document.getElementById(inputMap[type]);
-      const val = (input?.value || "").trim();
-      if (!val) return;
-
-      if (!adminSuggestState.custom[type].includes(val)) {
-        adminSuggestState.custom[type].push(val);
+      if (!/^\d{8}$/.test(updated.dni || '')) {
+        alert('El DNI debe tener exactamente 8 números.');
+        return;
       }
-      adminSuggestState.selected[type].add("custom:" + val);
-      input.value = "";
-
-      renderSuggestChips(type);
-      const ta = document.getElementById(fieldMap[type]);
-      if (ta) ta.value = buildTextFromSelection(type);
-    }
-
-    function initAdminModalSuggestions(record) {
-      const hasExisting =
-        (record?.barrera_educativa || "").trim() ||
-        (record?.apoyo_educativo || "").trim() ||
-        (record?.recomendaciones || "").trim();
-
-      if (hasExisting) {
-        ["barrera", "apoyo", "recomendacion"].forEach(renderSuggestChips);
-      } else {
-        applyAdminSuggestions(true);
+      const numH = parseInt(updated.num_hermanos, 10);
+      const lugH = parseInt(updated.lugar_hermanos, 10);
+      if (!isNaN(numH) && numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
+        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
+        return;
       }
+
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+      statusEl.style.color = '#1b4f72';
+      statusEl.textContent = 'Actualizando ficha en Google Sheets...';
+
+      const cIdx = cloudRecords.findIndex(r => String(r.id) === String(updated.id));
+      if (cIdx >= 0) cloudRecords[cIdx] = updated;
+      else cloudRecords.unshift(updated);
+
+      const localRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const lIdx = localRecords.findIndex(r => String(r.id) === String(updated.id));
+      if (lIdx >= 0) localRecords[lIdx] = updated;
+      else localRecords.unshift(updated);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localRecords));
+
+      try {
+        const ok = await postRecordToSheets(updated);
+        statusEl.style.color = ok ? '#15803d' : '#b45309';
+        statusEl.textContent = ok
+          ? 'Cambios guardados y enviados a Google Sheets.'
+          : 'Guardado localmente (configure el Webhook para sincronizar).';
+      } catch (err) {
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = 'Guardado localmente; error al sincronizar con Sheets.';
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Guardar cambios en Sheets';
+      renderAdminTable(statusEl.textContent);
     }
 
-    function exportCSV() {
-      const records = getRecords();
-      if (!records.length) return alert("No hay registros.");
-      const headers = ["fecha", "dni", "nombres_apellidos", "grado_cursado", "seccion", "barrera_educativa", "apoyo_educativo", "recomendaciones"];
-      const csv = [
-        headers.join(","),
-        ...records.map(r => headers.map(h => `"${String(r[h] || "").replace(/"/g, '""')}"`).join(","))
-      ].join("\n");
-      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "anexo3_resumen_2026.csv";
-      a.click();
+    function downloadEditedWord() {
+      downloadWordFromData(collectEditFormData());
     }
 
-    function downloadRecordWord(id) {
-      const r = getRecords().find(x => x.id === id);
-      if (!r) return;
-      const html = `<html><meta charset="utf-8"><body>
-        <h2>ANEXO N° 3 - FICHA DE TRAYECTORIA EDUCATIVA 2026</h2>
-        <p><b>Estudiante:</b> ${r.nombres_apellidos} | <b>DNI:</b> ${r.dni} | <b>Grado/Sec:</b> ${r.grado_cursado} ${r.seccion}</p>
-        <h3>7. Barreras y apoyos educativos</h3>
-        <p><b>Barrera:</b><br>${(r.barrera_educativa || "").replace(/\n/g, "<br>")}</p>
-        <p><b>Apoyo:</b><br>${(r.apoyo_educativo || "").replace(/\n/g, "<br>")}</p>
-        <h3>8. Recomendaciones</h3>
-        <p>${(r.recomendaciones || "").replace(/\n/g, "<br>")}</p>
-      </body></html>`;
-      const blob = new Blob([html], { type: "application/msword" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `anexo3_${r.dni || r.id}.doc`;
+    function printEditedRecord() {
+      printRecord(collectEditFormData());
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildWordHTML(d) {
+      const esc = escapeHtml;
+      return `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Anexo 3 - ${esc(d.nombres_apellidos)}</title>
+        <style>
+          body { font-family: Calibri, Arial, sans-serif; font-size: 10.5pt; }
+          h2 { text-align: center; margin: 0 0 8px; }
+          h3 { background: #dce6f1; padding: 4px 8px; margin-top: 12px; font-size: 11pt; }
+          table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+          th, td { border: 1px solid #444; padding: 5px 6px; vertical-align: top; }
+        </style></head>
+        <body>
+          <h2>ANEXO N° 3<br/>FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE AÑO 2026</h2>
+          <h3>DATOS GENERALES</h3>
+          <table>
+            <tr><td><b>DNI:</b> ${esc(d.dni)}</td><td><b>Edad:</b> ${esc(d.edad)}</td><td><b>Grado / Sección:</b> ${esc(d.grado_cursado)} ${esc(d.seccion)}</td></tr>
+            <tr><td colspan="3"><b>Nombres y Apellidos:</b> ${esc(d.nombres_apellidos)}</td></tr>
+            <tr><td colspan="2"><b>Número de hermanos:</b> ${esc(d.num_hermanos)}</td><td><b>Lugar entre hermanos:</b> ${esc(d.lugar_hermanos)}</td></tr>
+          </table>
+          <h3>ESTUDIANTE Y FAMILIA</h3>
+          <table>
+            <tr><th>Ítems</th><th>Alternativas</th><th>Observaciones</th></tr>
+            <tr><td>El estudiante vive con</td><td>${esc(d.vive_con)}</td><td>${esc(d.obs_vive_con)}</td></tr>
+            <tr><td>Participación de la familia</td><td>${esc(d.participacion)}</td><td>${esc(d.obs_participacion)}</td></tr>
+            <tr><td>Comunicación fluida docente–familia</td><td>${esc(d.comunicacion)}</td><td>${esc(d.obs_comunicacion)}</td></tr>
+            <tr><td>Situación familiar afectó desenvolvimiento</td><td>${esc(d.afectacion)}</td><td>${esc(d.obs_afectacion)}</td></tr>
+            <tr><td>Apoyo específico de la familia</td><td>${esc(d.apoyo)}</td><td>${esc(d.obs_apoyo)}</td></tr>
+          </table>
+          <h3>ESTUDIANTE</h3>
+          <table>
+            <tr><td><b>Fortalezas, cualidades o intereses:</b><br/>${esc(d.fortalezas)}</td></tr>
+            <tr><td><b>Debilidades, limitaciones o necesidades:</b><br/>${esc(d.debilidades)}</td></tr>
+            <tr><td><b>Relación con compañeros:</b><br/>${esc(d.relacion_companeros)}</td></tr>
+          </table>
+          <h3>ESTUDIANTE Y APRENDIZAJE</h3>
+          <table>
+            <tr><th style="width:38%;">Áreas</th><th>Calificación y descripción de los logros obtenidos</th></tr>
+            <tr><td>Matemática</td><td>${esc(d.area_matematica)}</td></tr>
+            <tr><td>Comunicación</td><td>${esc(d.area_comunicacion)}</td></tr>
+            <tr><td>Inglés</td><td>${esc(d.area_ingles)}</td></tr>
+            <tr><td>Arte y Cultura</td><td>${esc(d.area_arte)}</td></tr>
+            <tr><td>Ciencias Sociales</td><td>${esc(d.area_ciencias_sociales)}</td></tr>
+            <tr><td>Desarrollo Personal, Ciudadanía y Cívica (DPCC)</td><td>${esc(d.area_dpcc)}</td></tr>
+            <tr><td>Educación Física</td><td>${esc(d.area_educacion_fisica)}</td></tr>
+            <tr><td>Educación Religiosa</td><td>${esc(d.area_educacion_religiosa)}</td></tr>
+            <tr><td>Ciencia y Tecnología</td><td>${esc(d.area_ciencia_tecnologia)}</td></tr>
+            <tr><td>Educación para el Trabajo (EPT)</td><td>${esc(d.area_ept)}</td></tr>
+            <tr><td>Personal Social</td><td>${esc(d.area_personal_social)}</td></tr>
+            <tr><td>Otras áreas</td><td>${esc(d.area_otras)}</td></tr>
+          </table>
+          <h3>REPORTE DE ASISTENCIA Y PUNTUALIDAD</h3>
+          <table>
+            <tr><th>Ítems</th><th>Alternativa</th><th>Descripción breve</th></tr>
+            <tr><td>Asiste regularmente</td><td>${esc(d.asistencia)}</td><td>${esc(d.desc_asistencia)}</td></tr>
+            <tr><td>Llega puntualmente</td><td>${esc(d.puntualidad)}</td><td>${esc(d.desc_puntualidad)}</td></tr>
+            <tr><td>Justifica faltas o tardanzas</td><td>${esc(d.justificacion)}</td><td>${esc(d.desc_justificacion)}</td></tr>
+          </table>
+          <h3>NOTA DE CONDUCTA</h3>
+          <table>
+            <tr><th style="width:28%;">Nota obtenida</th><th>Descripción</th></tr>
+            <tr><td>${esc(d.conducta_nota)}</td><td>${esc(d.conducta_descripcion)}</td></tr>
+          </table>
+          <h3>BARRERAS Y APOYOS EDUCATIVOS</h3>
+          <table>
+            <tr><td><b>Barrera educativa que enfrenta el estudiante:</b><br/>${esc(d.barrera_educativa)}</td></tr>
+            <tr><td><b>Apoyo educativo que requiere el estudiante:</b><br/>${esc(d.apoyo_educativo)}</td></tr>
+          </table>
+          <h3>RECOMENDACIONES PARA EL NUEVO GRADO</h3>
+          <table>
+            <tr><td>${esc(d.recomendaciones_nuevo_grado)}</td></tr>
+          </table>
+        </body></html>`;
+    }
+
+    function downloadWordFromData(d) {
+      const blob = new Blob(['\ufeff', buildWordHTML(d)], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const cleanName = String(d.nombres_apellidos || 'estudiante').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      a.href = url;
+      a.download = `ANEXO3_COMPLETO_${cleanName}.doc`;
       a.click();
+      URL.revokeObjectURL(url);
     }
 
     function downloadCurrentWord() {
-      const fd = new FormData(document.getElementById("fichaForm"));
-      const temp = {
-        id: "borrador",
-        dni: fd.get("dni") || "sin_dni",
-        nombres_apellidos: fd.get("nombres_apellidos") || "Estudiante",
-        grado_cursado: fd.get("grado_cursado") || "",
-        seccion: fd.get("seccion") || "",
-        barrera_educativa: "",
-        apoyo_educativo: "",
-        recomendaciones: ""
-      };
-      const html = `<html><meta charset="utf-8"><body>
-        <h2>ANEXO N° 3 - BORRADOR 2026</h2>
-        <p><b>Estudiante:</b> ${temp.nombres_apellidos} | <b>DNI:</b> ${temp.dni}</p>
-      </body></html>`;
-      const blob = new Blob([html], { type: "application/msword" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `anexo3_borrador_${temp.dni}.doc`;
-      a.click();
+      const data = collectFormData();
+      if (!data.nombres_apellidos) {
+        alert('Complete al menos Nombres y apellidos.');
+        return;
+      }
+      downloadWordFromData(data);
     }
 
-    function loadFromSheetsAndRender() {
-      renderAdminTable();
-      alert("Mostrando registros locales. Si deseas sincronizar lectura GET desde Apps Script, dime la estructura de tu doGet.");
+    function renderAdminTable(statusText = '') {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const records = getActiveRecords();
+      const tbody = document.getElementById('adminTableBody');
+      const filtered = records.filter(r =>
+        String(r.nombres_apellidos || '').toLowerCase().includes(q) ||
+        String(r.dni || '').toLowerCase().includes(q) ||
+        String(r.grado_cursado || '').toLowerCase().includes(q) ||
+        String(r.seccion || '').toLowerCase().includes(q)
+      );
+
+      const statusRow = statusText
+        ? `<tr><td colspan="5" style="background:#f8fafc; color:#475569; font-size:12.5px;">${escapeHtml(statusText)}</td></tr>`
+        : '';
+
+      const rowsHtml = filtered.map((r, idx) => {
+        const key = String(r.id || idx);
+        const gradoSec = `${r.grado_cursado || ''} ${r.seccion ? 'Sec. ' + r.seccion : ''}`.trim();
+        return `
+          <tr>
+            <td>${escapeHtml(r.fecha)}</td>
+            <td>${escapeHtml(r.dni || '-')}</td>
+            <td>${escapeHtml(r.nombres_apellidos)}</td>
+            <td>${escapeHtml(gradoSec)}</td>
+            <td>
+              <div class="actions-inline">
+                <button type="button" class="secondary" data-action="edit" data-key="${escapeHtml(key)}">Editar</button>
+                <button type="button" class="secondary" data-action="word" data-key="${escapeHtml(key)}">Word</button>
+                <button type="button" class="secondary" data-action="pdf" data-key="${escapeHtml(key)}">PDF</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="5">Sin registros aún.</td></tr>';
+
+      tbody.innerHTML = statusRow + rowsHtml;
+
+      tbody.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          const key = btn.dataset.key;
+          const rec = records.find((item, i) => String(item.id || i) === key);
+          if (!rec) return;
+          if (action === 'edit') openEditModal(rec);
+          if (action === 'word') downloadWordFromData(rec);
+          if (action === 'pdf') printRecord(rec);
+        });
+      });
+    }
+
+    function printRecord(rec) {
+      const w = window.open('', '_blank');
+      w.document.write(buildWordHTML(rec));
+      w.document.close();
+      w.focus();
+      w.print();
+    }
+
+    function exportCSV() {
+      const records = getActiveRecords();
+      if (!records.length) return alert('No hay registros.');
+      const headers = Object.keys(records[0]);
+      const rows = records.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob(['\ufeff' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'anexo3_resumen_2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function clearAllRecords() {
-      if (!confirm("¿Borrar todos los registros locales?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      renderAdminTable();
+      if (confirm('¿Borrar los registros guardados en este navegador? (No borra los de Google Sheets)')) {
+        localStorage.removeItem(STORAGE_KEY);
+        if (!getWebhookUrl()) cloudRecords = [];
+        loadFromSheetsAndRender();
+      }
     }
 
     renderCnebOptions();
