@@ -74,8 +74,21 @@
       border-radius: 4px;
     }
     .subtitle { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    @media (max-width: 680px) {
+      .pair-row { grid-template-columns: 1fr; }
+    }
     label.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
     input[type="text"], input[type="number"], input[type="password"], textarea, select {
       width: 100%;
@@ -262,7 +275,7 @@
         </table>
 
         <h2>ESTUDIANTE</h2>
-        <div class="grid-2" style="grid-template-columns: 1fr;">
+        <div class="grid-1">
           <label class="field">
             Fortalezas, cualidades o intereses destacados durante el año escolar *
             <textarea name="fortalezas" required></textarea>
@@ -399,7 +412,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE EDICIÓN COMPLETA PARA ADMINISTRADOR -->
+  <!-- MODAL DE EDICIÓN COMPLETA PARA ADMINISTRADOR (ORDEN VERTICAL) -->
   <div id="editModal" class="modal-backdrop hidden">
     <div class="modal-box large">
       <div class="modal-header">
@@ -417,7 +430,7 @@
         <input type="hidden" name="fecha" />
 
         <h2>1. Datos generales (familia / editable)</h2>
-        <div class="grid-3">
+        <div class="grid-1">
           <label class="field">DNI / Código
             <input type="text" name="dni" />
           </label>
@@ -439,56 +452,66 @@
         </div>
 
         <h2>2. Estudiante y familia</h2>
-        <div class="grid-2">
-          <label class="field">El estudiante vive con (separar con coma)
-            <input type="text" name="vive_con" placeholder="Madre, Padre, Otro familiar o cuidador" />
-          </label>
-          <label class="field">Observaciones (vive con)
-            <input type="text" name="obs_vive_con" />
-          </label>
-          <label class="field">Participación de la familia
-            <select name="participacion">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Observaciones (participación)
-            <input type="text" name="obs_participacion" />
-          </label>
-          <label class="field">Comunicación fluida docente–familia
-            <select name="comunicacion">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Observaciones (comunicación)
-            <input type="text" name="obs_comunicacion" />
-          </label>
-          <label class="field">Situación familiar afectó desenvolvimiento
-            <input type="text" name="afectacion" />
-          </label>
-          <label class="field">Observaciones (afectación)
-            <input type="text" name="obs_afectacion" />
-          </label>
-          <label class="field">Apoyo específico de la familia
-            <select name="apoyo">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Observaciones (apoyo)
-            <input type="text" name="obs_apoyo" />
-          </label>
+        <div class="grid-1">
+          <div class="pair-row">
+            <label class="field">El estudiante vive con (separar con coma)
+              <input type="text" name="vive_con" placeholder="Madre, Padre, Otro familiar o cuidador" />
+            </label>
+            <label class="field">Observaciones (vive con)
+              <input type="text" name="obs_vive_con" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Participación de la familia
+              <select name="participacion">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Observaciones (participación)
+              <input type="text" name="obs_participacion" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Comunicación fluida docente–familia
+              <select name="comunicacion">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Observaciones (comunicación)
+              <input type="text" name="obs_comunicacion" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Situación familiar afectó desenvolvimiento
+              <input type="text" name="afectacion" />
+            </label>
+            <label class="field">Observaciones (afectación)
+              <input type="text" name="obs_afectacion" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Apoyo específico de la familia
+              <select name="apoyo">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Observaciones (apoyo)
+              <input type="text" name="obs_apoyo" />
+            </label>
+          </div>
         </div>
 
         <h2>3. Estudiante</h2>
-        <div class="grid-2" style="grid-template-columns: 1fr;">
+        <div class="grid-1">
           <label class="field">Fortalezas, cualidades o intereses destacados
             <textarea name="fortalezas"></textarea>
           </label>
@@ -501,64 +524,82 @@
         </div>
 
         <h2>4. Reporte de asistencia y puntualidad</h2>
-        <div class="grid-2">
-          <label class="field">Asistencia regular
-            <select name="asistencia">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Descripción asistencia
-            <input type="text" name="desc_asistencia" />
-          </label>
-          <label class="field">Puntualidad
-            <select name="puntualidad">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Descripción puntualidad
-            <input type="text" name="desc_puntualidad" />
-          </label>
-          <label class="field">Justificación de faltas/tardanzas
-            <select name="justificacion">
-              <option value="">—</option>
-              <option value="Siempre">Siempre</option>
-              <option value="Ocasionalmente">Ocasionalmente</option>
-              <option value="Casi Nunca">Casi Nunca</option>
-            </select>
-          </label>
-          <label class="field">Descripción justificación
-            <input type="text" name="desc_justificacion" />
-          </label>
+        <div class="grid-1">
+          <div class="pair-row">
+            <label class="field">Asistencia regular
+              <select name="asistencia">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Descripción asistencia
+              <input type="text" name="desc_asistencia" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Puntualidad
+              <select name="puntualidad">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Descripción puntualidad
+              <input type="text" name="desc_puntualidad" />
+            </label>
+          </div>
+          <div class="pair-row">
+            <label class="field">Justificación de faltas/tardanzas
+              <select name="justificacion">
+                <option value="">—</option>
+                <option value="Siempre">Siempre</option>
+                <option value="Ocasionalmente">Ocasionalmente</option>
+                <option value="Casi Nunca">Casi Nunca</option>
+              </select>
+            </label>
+            <label class="field">Descripción justificación
+              <input type="text" name="desc_justificacion" />
+            </label>
+          </div>
         </div>
 
-        <h2>5. Estudiante y aprendizaje (Administrador)</h2>
-        <div class="grid-2">
+        <h2>5. Estudiante y aprendizaje (Administrador — Todas las áreas)</h2>
+        <div class="grid-1">
           <label class="field">Matemática (calificación y logros)
             <input type="text" name="area_matematica" placeholder="Ej. AD / Logró resolver..." />
           </label>
           <label class="field">Comunicación (calificación y logros)
             <input type="text" name="area_comunicacion" />
           </label>
-          <label class="field">Personal Social (calificación y logros)
-            <input type="text" name="area_personal_social" />
+          <label class="field">Inglés (calificación y logros)
+            <input type="text" name="area_ingles" />
+          </label>
+          <label class="field">Arte y Cultura (calificación y logros)
+            <input type="text" name="area_arte" />
+          </label>
+          <label class="field">Ciencias Sociales (calificación y logros)
+            <input type="text" name="area_ciencias_sociales" />
+          </label>
+          <label class="field">Desarrollo Personal, Ciudadanía y Cívica - DPCC (calificación y logros)
+            <input type="text" name="area_dpcc" />
+          </label>
+          <label class="field">Educación Física (calificación y logros)
+            <input type="text" name="area_educacion_fisica" />
+          </label>
+          <label class="field">Educación Religiosa (calificación y logros)
+            <input type="text" name="area_educacion_religiosa" />
           </label>
           <label class="field">Ciencia y Tecnología (calificación y logros)
             <input type="text" name="area_ciencia_tecnologia" />
           </label>
-          <label class="field">Inglés (calificación y logros)
-            <input type="text" name="area_ingles" />
+          <label class="field">Educación para el Trabajo - EPT (calificación y logros)
+            <input type="text" name="area_ept" />
           </label>
-          <label class="field">Arte (calificación y logros)
-            <input type="text" name="area_arte" />
-          </label>
-          <label class="field">Educación Física (calificación y logros)
-            <input type="text" name="area_educacion_fisica" />
+          <label class="field">Personal Social (calificación y logros)
+            <input type="text" name="area_personal_social" />
           </label>
           <label class="field">Otras áreas (calificación y logros)
             <input type="text" name="area_otras" />
@@ -566,7 +607,7 @@
         </div>
 
         <h2>6. Nota de conducta (Administrador)</h2>
-        <div class="grid-2">
+        <div class="grid-1">
           <label class="field">Nota obtenida
             <input type="text" name="conducta_nota" placeholder="Ej. AD / A / B" />
           </label>
@@ -576,7 +617,7 @@
         </div>
 
         <h2>7. Barreras y apoyos educativos (Administrador)</h2>
-        <div class="grid-2">
+        <div class="grid-1">
           <label class="field">Barrera educativa que enfrenta el estudiante
             <textarea name="barrera_educativa"></textarea>
           </label>
@@ -607,6 +648,21 @@
     const ADMIN_PASS = 'docente2026'; // Cámbiala antes de publicar
 
     const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwo9af7bTKnRd0Oim9VI6i9PzkK8HQvraZtXzBnN-oI22QULNn5p2n7ajoxikLc1zbu/exec';
+
+    const AREA_FIELDS = [
+      'area_matematica',
+      'area_comunicacion',
+      'area_ingles',
+      'area_arte',
+      'area_ciencias_sociales',
+      'area_dpcc',
+      'area_educacion_fisica',
+      'area_educacion_religiosa',
+      'area_ciencia_tecnologia',
+      'area_ept',
+      'area_personal_social',
+      'area_otras'
+    ];
 
     let cloudRecords = [];
     let currentEditingRecord = null;
@@ -700,7 +756,7 @@
       const form = document.getElementById('fichaForm');
       const fd = new FormData(form);
       const viveCon = fd.getAll('vive_con');
-      return {
+      const base = {
         id: 'F-' + Date.now(),
         fecha: new Date().toLocaleString('es-PE'),
         actualizado_en: '',
@@ -729,20 +785,14 @@
         desc_puntualidad: (fd.get('desc_puntualidad') || '').trim(),
         justificacion: fd.get('justificacion') || '',
         desc_justificacion: (fd.get('desc_justificacion') || '').trim(),
-        area_matematica: '',
-        area_comunicacion: '',
-        area_personal_social: '',
-        area_ciencia_tecnologia: '',
-        area_ingles: '',
-        area_arte: '',
-        area_educacion_fisica: '',
-        area_otras: '',
         conducta_nota: '',
         conducta_descripcion: '',
         barrera_educativa: '',
         apoyo_educativo: '',
         recomendaciones_nuevo_grado: ''
       };
+      AREA_FIELDS.forEach(k => { base[k] = ''; });
+      return base;
     }
 
     function showSuccessModal(data, cloudOk) {
@@ -832,9 +882,7 @@
         'fortalezas', 'debilidades', 'relacion_companeros',
         'asistencia', 'desc_asistencia', 'puntualidad', 'desc_puntualidad',
         'justificacion', 'desc_justificacion',
-        'area_matematica', 'area_comunicacion', 'area_personal_social',
-        'area_ciencia_tecnologia', 'area_ingles', 'area_arte',
-        'area_educacion_fisica', 'area_otras',
+        ...AREA_FIELDS,
         'conducta_nota', 'conducta_descripcion',
         'barrera_educativa', 'apoyo_educativo',
         'recomendaciones_nuevo_grado'
@@ -878,12 +926,10 @@
       statusEl.style.color = '#1b4f72';
       statusEl.textContent = 'Actualizando ficha en Google Sheets...';
 
-      // Actualizar en memoria (cloudRecords)
       const cIdx = cloudRecords.findIndex(r => String(r.id) === String(updated.id));
       if (cIdx >= 0) cloudRecords[cIdx] = updated;
       else cloudRecords.unshift(updated);
 
-      // Actualizar en localStorage
       const localRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       const lIdx = localRecords.findIndex(r => String(r.id) === String(updated.id));
       if (lIdx >= 0) localRecords[lIdx] = updated;
@@ -961,15 +1007,19 @@
           </table>
           <h3>ESTUDIANTE Y APRENDIZAJE</h3>
           <table>
-            <tr><th style="width:32%;">Áreas</th><th>Calificación y descripción de los logros obtenidos</th></tr>
+            <tr><th style="width:38%;">Áreas</th><th>Calificación y descripción de los logros obtenidos</th></tr>
             <tr><td>Matemática</td><td>${esc(d.area_matematica)}</td></tr>
             <tr><td>Comunicación</td><td>${esc(d.area_comunicacion)}</td></tr>
-            <tr><td>Personal Social</td><td>${esc(d.area_personal_social)}</td></tr>
-            <tr><td>Ciencia y Tecnología</td><td>${esc(d.area_ciencia_tecnologia)}</td></tr>
             <tr><td>Inglés</td><td>${esc(d.area_ingles)}</td></tr>
-            <tr><td>Arte</td><td>${esc(d.area_arte)}</td></tr>
+            <tr><td>Arte y Cultura</td><td>${esc(d.area_arte)}</td></tr>
+            <tr><td>Ciencias Sociales</td><td>${esc(d.area_ciencias_sociales)}</td></tr>
+            <tr><td>Desarrollo Personal, Ciudadanía y Cívica (DPCC)</td><td>${esc(d.area_dpcc)}</td></tr>
             <tr><td>Educación Física</td><td>${esc(d.area_educacion_fisica)}</td></tr>
-            <tr><td>Otras</td><td>${esc(d.area_otras)}</td></tr>
+            <tr><td>Educación Religiosa</td><td>${esc(d.area_educacion_religiosa)}</td></tr>
+            <tr><td>Ciencia y Tecnología</td><td>${esc(d.area_ciencia_tecnologia)}</td></tr>
+            <tr><td>Educación para el Trabajo (EPT)</td><td>${esc(d.area_ept)}</td></tr>
+            <tr><td>Personal Social</td><td>${esc(d.area_personal_social)}</td></tr>
+            <tr><td>Otras áreas</td><td>${esc(d.area_otras)}</td></tr>
           </table>
           <h3>REPORTE DE ASISTENCIA Y PUNTUALIDAD</h3>
           <table>
