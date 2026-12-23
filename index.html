@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anexo N° 3 - Ficha de Trayectoria Educativa 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       --primary: #1b4f72;
@@ -493,10 +495,12 @@
         </div>
 
         <div class="actions" style="margin-bottom:14px;">
-          <button type="button" class="secondary" onclick="exportCSV()">Exportar resumen CSV</button>
-          <button type="button" class="secondary" onclick="loadFromSheetsAndRender()">Actualizar desde Sheets</button>
-          <button type="button" class="warn" onclick="clearAllRecords()">Borrar registros locales</button>
-        </div>
+  <button type="button" class="secondary" onclick="exportCSV()">Exportar resumen CSV</button>
+  <button type="button" class="secondary" onclick="loadFromSheetsAndRender()">Actualizar desde Sheets</button>
+  <button type="button" class="warn" onclick="clearAllRecords()">Borrar registros locales</button>
+  <button type="button" id="downloadAllZipBtn" class="success" onclick="downloadAllPdfsZip()">Descarga total</button>
+</div>
+<div id="zipStatus" class="status-msg" style="color:var(--primary);"></div>
 
         <table>
           <thead>
@@ -1599,6 +1603,65 @@ if (form.elements.seccion) {
     }
 
     renderCnebOptions();
+
+
+//descargar total pdf
+
+async function downloadAllPdfsZip() {
+  const records = getActiveRecords();
+  if (!records.length) {
+    alert('No hay fichas para descargar.');
+    return;
+  }
+  if (!window.JSZip || !window.jspdf?.jsPDF) {
+    alert('No se cargaron JSZip o jsPDF desde el CDN.');
+    return;
+  }
+
+  const btn = document.getElementById('downloadAllZipBtn');
+  const statusEl = document.getElementById('zipStatus');
+  btn.disabled = true;
+
+  try {
+    const zip = new JSZip();
+    const usedNames = new Set();
+
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i];
+      const pct = Math.round(((i + 1) / records.length) * 100);
+      statusEl.textContent = `Generando PDF ${i + 1} de ${records.length} (${pct}%): ${rec.nombres_apellidos || rec.dni || 'alumno'}...`;
+
+      const doc = createPdfDocForRecord(rec);
+      const pdfBytes = doc.output('arraybuffer');
+
+      let fileName = `ANEXO3_${safeFileName(rec)}_${i + 1}.pdf`;
+      while (usedNames.has(fileName)) {
+        fileName = `ANEXO3_${safeFileName(rec)}_${i + 1}_${Math.floor(Math.random() * 99)}.pdf`;
+      }
+      usedNames.add(fileName);
+      zip.file(fileName, pdfBytes);
+    }
+
+    statusEl.textContent = 'Empaquetando ANEXO3_TODOS_PDF_2026.zip...';
+    const zipBlob = await zip.generateAsync({ type: 'blob' }, (meta) => {
+      statusEl.textContent = `Comprimiendo ZIP (${Math.round(meta.percent)}%)...`;
+    });
+
+    const url = URL.createObjectURL(zipBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ANEXO3_TODOS_PDF_2026.zip';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    statusEl.textContent = `Completado: ${records.length} PDFs en ANEXO3_TODOS_PDF_2026.zip.`;
+  } catch (err) {
+    statusEl.textContent = `Error al generar el ZIP: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+    
   </script>
 </body>
 </html>
