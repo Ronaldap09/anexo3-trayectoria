@@ -114,6 +114,7 @@
       font-size: 13px;
       margin-bottom: 14px;
     }
+    .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; }
     .hidden { display: none !important; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .actions-inline { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -181,28 +182,64 @@
         <h2>DATOS GENERALES</h2>
         <div class="grid-3">
           <label class="field">
-            DNI / Código de estudiante (recomendado)
-            <input type="text" name="dni" placeholder="Ej. 71234567" />
+            DNI del estudiante (8 dígitos) *
+            <input type="text" name="dni" required maxlength="8" minlength="8" pattern="\d{8}" inputmode="numeric" placeholder="Ej. 71234567" oninput="onlyDigits(this, 8)" />
+            <span class="hint">Solo números (exactamente 8 dígitos)</span>
           </label>
           <label class="field">
             NOMBRES Y APELLIDOS *
-            <input type="text" name="nombres_apellidos" required placeholder="Apellidos y nombres completos" />
+            <input type="text" name="nombres_apellidos" required placeholder="Apellidos y nombres completos" oninput="onlyLetters(this)" />
+            <span class="hint">Solo letras</span>
           </label>
           <label class="field">
             EDAD *
-            <input type="number" name="edad" min="3" max="25" required />
+            <input type="number" name="edad" min="10" max="20" required />
           </label>
           <label class="field">
-            GRADO CURSADO *
-            <input type="text" name="grado_cursado" required placeholder="Ej. 1° Secundaria" />
+            GRADO CURSADO (SECUNDARIA) *
+            <select name="grado_cursado" required>
+              <option value="">Seleccione grado...</option>
+              <option value="1° Secundaria">1° Secundaria</option>
+              <option value="2° Secundaria">2° Secundaria</option>
+              <option value="3° Secundaria">3° Secundaria</option>
+              <option value="4° Secundaria">4° Secundaria</option>
+              <option value="5° Secundaria">5° Secundaria</option>
+            </select>
+          </label>
+          <label class="field">
+            SECCIÓN *
+            <select name="seccion" required>
+              <option value="">Seleccione sección...</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
           </label>
           <label class="field">
             NÚMERO DE HERMANOS *
-            <input type="number" name="num_hermanos" min="0" max="20" required />
+            <select id="formNumHermanos" name="num_hermanos" required onchange="syncSiblingOrder('formNumHermanos', 'formLugarHermanos')">
+              <option value="">Seleccione...</option>
+              <option value="0">0 (Hijo único)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
           </label>
           <label class="field">
-            NÚMERO DE LUGAR QUE OCUPA DENTRO DE LOS HERMANOS *
-            <input type="number" name="lugar_hermanos" min="1" max="20" required />
+            LUGAR QUE OCUPA ENTRE HERMANOS *
+            <select id="formLugarHermanos" name="lugar_hermanos" required disabled>
+              <option value="">Primero elija N° de hermanos</option>
+            </select>
+            <span class="hint">Debe ser menor o igual al N° de hermanos</span>
           </label>
         </div>
 
@@ -340,7 +377,7 @@
           <button type="submit" class="success">Guardar y enviar ficha</button>
           <button type="button" class="secondary" onclick="downloadCurrentWord()">Descargar Word (.doc)</button>
           <button type="button" class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
-          <button type="reset" class="warn">Limpiar</button>
+          <button type="reset" class="warn" onclick="setTimeout(() => syncSiblingOrder('formNumHermanos', 'formLugarHermanos'), 0)">Limpiar</button>
         </div>
         <div id="formStatus" class="status-msg"></div>
       </form>
@@ -369,7 +406,7 @@
           </label>
           <label class="field">
             Buscar estudiante
-            <input type="text" id="searchInput" placeholder="Nombre, DNI o grado..." oninput="renderAdminTable()" />
+            <input type="text" id="searchInput" placeholder="Nombre, DNI, grado o sección..." oninput="renderAdminTable()" />
           </label>
         </div>
 
@@ -385,7 +422,7 @@
               <th>Fecha</th>
               <th>DNI</th>
               <th>Nombres y Apellidos</th>
-              <th>Grado</th>
+              <th>Grado / Sec.</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -431,23 +468,55 @@
 
         <h2>1. Datos generales (familia / editable)</h2>
         <div class="grid-1">
-          <label class="field">DNI / Código
-            <input type="text" name="dni" />
+          <label class="field">DNI (8 dígitos) *
+            <input type="text" name="dni" required maxlength="8" minlength="8" pattern="\d{8}" inputmode="numeric" oninput="onlyDigits(this, 8)" />
           </label>
           <label class="field">Nombres y apellidos *
-            <input type="text" name="nombres_apellidos" required />
+            <input type="text" name="nombres_apellidos" required oninput="onlyLetters(this)" />
           </label>
           <label class="field">Edad
-            <input type="number" name="edad" />
+            <input type="number" name="edad" min="10" max="20" />
           </label>
-          <label class="field">Grado cursado
-            <input type="text" name="grado_cursado" />
+          <label class="field">Grado cursado (Secundaria)
+            <select name="grado_cursado">
+              <option value="">—</option>
+              <option value="1° Secundaria">1° Secundaria</option>
+              <option value="2° Secundaria">2° Secundaria</option>
+              <option value="3° Secundaria">3° Secundaria</option>
+              <option value="4° Secundaria">4° Secundaria</option>
+              <option value="5° Secundaria">5° Secundaria</option>
+            </select>
+          </label>
+          <label class="field">Sección
+            <select name="seccion">
+              <option value="">—</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
           </label>
           <label class="field">Número de hermanos
-            <input type="number" name="num_hermanos" />
+            <select id="editNumHermanos" name="num_hermanos" onchange="syncSiblingOrder('editNumHermanos', 'editLugarHermanos')">
+              <option value="">—</option>
+              <option value="0">0 (Hijo único)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
           </label>
-          <label class="field">Lugar entre hermanos
-            <input type="number" name="lugar_hermanos" />
+          <label class="field">Lugar que ocupa entre hermanos
+            <select id="editLugarHermanos" name="lugar_hermanos">
+              <option value="">—</option>
+            </select>
           </label>
         </div>
 
@@ -608,8 +677,8 @@
 
         <h2>6. Nota de conducta (Administrador)</h2>
         <div class="grid-1">
-          <label class="field">Nota obtenida
-            <input type="text" name="conducta_nota" placeholder="Ej. AD / A / B" />
+          <label class="field">Nota obtenida (solo letras: AD, A, B, C)
+            <input type="text" name="conducta_nota" maxlength="2" placeholder="Ej. AD / A / B" oninput="onlyLetters(this)" />
           </label>
           <label class="field">Descripción de conducta
             <input type="text" name="conducta_descripcion" />
@@ -645,7 +714,7 @@
   <script>
     const STORAGE_KEY = 'anexo3_registros_2026';
     const WEBHOOK_KEY = 'anexo3_webhook_url';
-    const ADMIN_PASS = 'docente2026'; // Cámbiala antes de publicar
+    const ADMIN_PASS = 'docente2026';
 
     const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwo9af7bTKnRd0Oim9VI6i9PzkK8HQvraZtXzBnN-oI22QULNn5p2n7ajoxikLc1zbu/exec';
 
@@ -666,6 +735,50 @@
 
     let cloudRecords = [];
     let currentEditingRecord = null;
+
+    function onlyDigits(el, maxLen = 8) {
+      el.value = el.value.replace(/\D+/g, '').slice(0, maxLen);
+    }
+
+    function onlyLetters(el) {
+      el.value = el.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, '');
+    }
+
+    function syncSiblingOrder(numId, orderId, selectedValue = '') {
+      const numSel = document.getElementById(numId);
+      const orderSel = document.getElementById(orderId);
+      if (!numSel || !orderSel) return;
+
+      const raw = numSel.value;
+      if (raw === '') {
+        orderSel.innerHTML = '<option value="">Primero elija N° de hermanos</option>';
+        orderSel.disabled = true;
+        orderSel.required = false;
+        return;
+      }
+
+      const n = parseInt(raw, 10);
+      if (n <= 0) {
+        orderSel.innerHTML = '<option value="0">0 (No aplica)</option>';
+        orderSel.value = '0';
+        orderSel.disabled = true;
+        orderSel.required = false;
+        return;
+      }
+
+      orderSel.disabled = false;
+      orderSel.required = true;
+      const options = ['<option value="">Seleccione lugar...</option>'];
+      for (let i = 1; i <= n; i++) {
+        options.push(`<option value="${i}">${i}° lugar</option>`);
+      }
+      orderSel.innerHTML = options.join('');
+
+      const target = String(selectedValue || orderSel.value || '');
+      if (target && parseInt(target, 10) >= 1 && parseInt(target, 10) <= n) {
+        orderSel.value = target;
+      }
+    }
 
     function getWebhookUrl() {
       const input = document.getElementById('webhookUrl');
@@ -713,15 +826,11 @@
         cache: 'no-store'
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (!data.ok || !Array.isArray(data.records)) {
         throw new Error(data.error || 'Respuesta inválida de Apps Script');
       }
-
       return data.records;
     }
 
@@ -756,6 +865,9 @@
       const form = document.getElementById('fichaForm');
       const fd = new FormData(form);
       const viveCon = fd.getAll('vive_con');
+      const numH = fd.get('num_hermanos') ?? '';
+      const lugarH = String(numH) === '0' ? '0' : (fd.get('lugar_hermanos') ?? '');
+
       const base = {
         id: 'F-' + Date.now(),
         fecha: new Date().toLocaleString('es-PE'),
@@ -764,8 +876,9 @@
         nombres_apellidos: (fd.get('nombres_apellidos') || '').trim(),
         edad: fd.get('edad') || '',
         grado_cursado: (fd.get('grado_cursado') || '').trim(),
-        num_hermanos: fd.get('num_hermanos') || '',
-        lugar_hermanos: fd.get('lugar_hermanos') || '',
+        seccion: (fd.get('seccion') || '').trim(),
+        num_hermanos: numH,
+        lugar_hermanos: lugarH,
         vive_con: viveCon.join(', '),
         obs_vive_con: (fd.get('obs_vive_con') || '').trim(),
         participacion: fd.get('participacion') || '',
@@ -809,6 +922,7 @@
       document.getElementById('successModal').classList.add('hidden');
       if (resetForm) {
         document.getElementById('fichaForm').reset();
+        syncSiblingOrder('formNumHermanos', 'formLugarHermanos');
         document.getElementById('formStatus').textContent = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -833,8 +947,18 @@
       const statusEl = document.getElementById('formStatus');
       const data = collectFormData();
 
+      if (!/^\d{8}$/.test(data.dni)) {
+        alert('El DNI debe tener exactamente 8 números.');
+        return;
+      }
       if (!data.vive_con) {
         alert('Seleccione al menos una opción en "El estudiante vive con".');
+        return;
+      }
+      const numH = parseInt(data.num_hermanos, 10);
+      const lugH = parseInt(data.lugar_hermanos, 10);
+      if (numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
+        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
         return;
       }
 
@@ -868,6 +992,7 @@
       }
 
       form.reset();
+      syncSiblingOrder('formNumHermanos', 'formLugarHermanos');
       showSuccessModal(data, cloudOk);
     }
 
@@ -875,8 +1000,8 @@
       currentEditingRecord = { ...rec };
       const form = document.getElementById('editForm');
       const fields = [
-        'id', 'fecha', 'dni', 'nombres_apellidos', 'edad', 'grado_cursado',
-        'num_hermanos', 'lugar_hermanos', 'vive_con', 'obs_vive_con',
+        'id', 'fecha', 'dni', 'nombres_apellidos', 'edad', 'grado_cursado', 'seccion',
+        'num_hermanos', 'vive_con', 'obs_vive_con',
         'participacion', 'obs_participacion', 'comunicacion', 'obs_comunicacion',
         'afectacion', 'obs_afectacion', 'apoyo', 'obs_apoyo',
         'fortalezas', 'debilidades', 'relacion_companeros',
@@ -892,6 +1017,7 @@
           form.elements[name].value = rec[name] ?? '';
         }
       });
+      syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
       document.getElementById('editMeta').textContent =
         `ID: ${rec.id || '-'} | Enviado: ${rec.fecha || '-'}${rec.actualizado_en ? ' | Actualizado: ' + rec.actualizado_en : ''}`;
       document.getElementById('editStatus').textContent = '';
@@ -910,6 +1036,7 @@
       for (const [k, v] of fd.entries()) {
         obj[k] = typeof v === 'string' ? v.trim() : v;
       }
+      if (String(obj.num_hermanos) === '0') obj.lugar_hermanos = '0';
       if (!obj.id) obj.id = 'F-' + Date.now();
       obj.actualizado_en = new Date().toLocaleString('es-PE');
       return obj;
@@ -920,6 +1047,17 @@
       const btn = document.getElementById('saveEditBtn');
       const statusEl = document.getElementById('editStatus');
       const updated = collectEditFormData();
+
+      if (!/^\d{8}$/.test(updated.dni || '')) {
+        alert('El DNI debe tener exactamente 8 números.');
+        return;
+      }
+      const numH = parseInt(updated.num_hermanos, 10);
+      const lugH = parseInt(updated.lugar_hermanos, 10);
+      if (!isNaN(numH) && numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
+        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = 'Guardando...';
@@ -986,7 +1124,7 @@
           <h2>ANEXO N° 3<br/>FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE AÑO 2026</h2>
           <h3>DATOS GENERALES</h3>
           <table>
-            <tr><td><b>DNI/Código:</b> ${esc(d.dni)}</td><td><b>Edad:</b> ${esc(d.edad)}</td><td><b>Grado:</b> ${esc(d.grado_cursado)}</td></tr>
+            <tr><td><b>DNI:</b> ${esc(d.dni)}</td><td><b>Edad:</b> ${esc(d.edad)}</td><td><b>Grado / Sección:</b> ${esc(d.grado_cursado)} ${esc(d.seccion)}</td></tr>
             <tr><td colspan="3"><b>Nombres y Apellidos:</b> ${esc(d.nombres_apellidos)}</td></tr>
             <tr><td colspan="2"><b>Número de hermanos:</b> ${esc(d.num_hermanos)}</td><td><b>Lugar entre hermanos:</b> ${esc(d.lugar_hermanos)}</td></tr>
           </table>
@@ -1072,7 +1210,8 @@
       const filtered = records.filter(r =>
         String(r.nombres_apellidos || '').toLowerCase().includes(q) ||
         String(r.dni || '').toLowerCase().includes(q) ||
-        String(r.grado_cursado || '').toLowerCase().includes(q)
+        String(r.grado_cursado || '').toLowerCase().includes(q) ||
+        String(r.seccion || '').toLowerCase().includes(q)
       );
 
       const statusRow = statusText
@@ -1081,12 +1220,13 @@
 
       const rowsHtml = filtered.map((r, idx) => {
         const key = String(r.id || idx);
+        const gradoSec = `${r.grado_cursado || ''} ${r.seccion ? 'Sec. ' + r.seccion : ''}`.trim();
         return `
           <tr>
             <td>${escapeHtml(r.fecha)}</td>
             <td>${escapeHtml(r.dni || '-')}</td>
             <td>${escapeHtml(r.nombres_apellidos)}</td>
-            <td>${escapeHtml(r.grado_cursado)}</td>
+            <td>${escapeHtml(gradoSec)}</td>
             <td>
               <div class="actions-inline">
                 <button type="button" class="secondary" data-action="edit" data-key="${escapeHtml(key)}">Editar</button>
