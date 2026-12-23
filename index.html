@@ -1302,32 +1302,59 @@
       showSuccessModal(data, cloudOk);
     }
 
-    function openEditModal(rec) {
-      currentEditingRecord = { ...rec };
-      const form = document.getElementById('editForm');
-      const fields = [
-        'id', 'fecha', 'dni', 'nombres_apellidos', 'edad', 'grado_cursado', 'seccion',
-        'num_hermanos', 'vive_con', 'obs_vive_con',
-        'participacion', 'obs_participacion', 'comunicacion', 'obs_comunicacion',
-        'afectacion', 'obs_afectacion', 'apoyo', 'obs_apoyo',
-        'fortalezas', 'debilidades', 'relacion_companeros',
-        'asistencia', 'desc_asistencia', 'puntualidad', 'desc_puntualidad',
-        'justificacion', 'desc_justificacion',
-        ...AREA_FIELDS,
-        'conducta_nota', 'conducta_descripcion',
-        'barrera_educativa', 'apoyo_educativo',
-        'recomendaciones_nuevo_grado'
-      ];
-      fields.forEach(name => {
-        if (form.elements[name]) form.elements[name].value = rec[name] ?? '';
-      });
-      syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
-      document.getElementById('editMeta').textContent =
-        `ID: ${rec.id || '-'} | Enviado: ${rec.fecha || '-'}${rec.actualizado_en ? ' | Actualizado: ' + rec.actualizado_en : ''}`;
-      document.getElementById('editStatus').textContent = '';
-      document.getElementById('editModal').classList.remove('hidden');
-      initAdminPresetsForRecord(rec);
+    function pickField(rec, keys) {
+  for (const k of keys) {
+    if (rec && rec[k] !== undefined && rec[k] !== null && String(rec[k]).trim() !== '') {
+      return String(rec[k]).trim();
     }
+  }
+  return '';
+}
+
+function normalizeSeccion(val) {
+  const clean = String(val || '')
+    .trim()
+    .toUpperCase()
+    .replace(/^SECCI[ÓO]N\s*/i, '')
+    .replace(/^SEC\.?\s*/i, '');
+  const allowed = ['A', 'B', 'C', 'D', 'E'];
+  return allowed.includes(clean) ? clean : '';
+}
+    function openEditModal(rec) {
+  currentEditingRecord = { ...rec };
+  const form = document.getElementById('editForm');
+  const fields = [
+    'id', 'fecha', 'dni', 'nombres_apellidos', 'edad', 'grado_cursado', 'seccion',
+    'num_hermanos', 'vive_con', 'obs_vive_con',
+    'participacion', 'obs_participacion', 'comunicacion', 'obs_comunicacion',
+    'afectacion', 'obs_afectacion', 'apoyo', 'obs_apoyo',
+    'fortalezas', 'debilidades', 'relacion_companeros',
+    'asistencia', 'desc_asistencia', 'puntualidad', 'desc_puntualidad',
+    'justificacion', 'desc_justificacion',
+    ...AREA_FIELDS,
+    'conducta_nota', 'conducta_descripcion',
+    'barrera_educativa', 'apoyo_educativo',
+    'recomendaciones_nuevo_grado'
+  ];
+
+  fields.forEach(name => {
+    if (form.elements[name]) form.elements[name].value = rec[name] ?? '';
+  });
+
+  // Corrección específica para que no salga "—" en Sección
+  const seccionRaw = pickField(rec, ['seccion', 'Seccion', 'SECCION', 'seccion_cursada', 'sec']);
+  const seccionNorm = normalizeSeccion(seccionRaw);
+  if (form.elements.seccion) {
+    form.elements.seccion.value = seccionNorm;
+  }
+
+  syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
+  document.getElementById('editMeta').textContent =
+    `ID: ${rec.id || '-'} | Enviado: ${rec.fecha || '-'}${rec.actualizado_en ? ' | Actualizado: ' + rec.actualizado_en : ''}`;
+  document.getElementById('editStatus').textContent = '';
+  document.getElementById('editModal').classList.remove('hidden');
+  initAdminPresetsForRecord(rec);
+}
 
     function closeEditModal() {
       document.getElementById('editModal').classList.add('hidden');
