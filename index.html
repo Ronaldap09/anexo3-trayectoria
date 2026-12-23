@@ -108,6 +108,55 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .admin-preset-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preset-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .preset-badge {
+      font-size: 11.5px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .preset-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .preset-item.auto-hit {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .preset-add-row {
+      display: flex;
+      gap: 8px;
+    }
+    .preset-add-row input { flex: 1; }
     @media (max-width: 680px) {
       .pair-row { grid-template-columns: 1fr; }
     }
@@ -121,7 +170,7 @@
       font-family: inherit;
       background: #fff;
     }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
     th, td { border: 1px solid var(--border); padding: 9px 10px; vertical-align: top; text-align: left; }
     th { background: #f8fafc; color: var(--primary); }
@@ -335,7 +384,6 @@
 
         <h2>ESTUDIANTE (Selección rápida CNEB)</h2>
         <div class="grid-1">
-          <!-- 1. Fortalezas -->
           <div class="cneb-box">
             <div class="cneb-title">1. Fortalezas, cualidades o intereses destacados durante el año escolar *</div>
             <div class="cneb-options" id="opts_fortalezas"></div>
@@ -344,7 +392,6 @@
             </label>
           </div>
 
-          <!-- 2. Debilidades -->
           <div class="cneb-box">
             <div class="cneb-title">2. Debilidades, limitaciones o necesidades identificadas en el estudiante *</div>
             <div class="cneb-options" id="opts_debilidades"></div>
@@ -353,7 +400,6 @@
             </label>
           </div>
 
-          <!-- 3. Relación con compañeros -->
           <div class="cneb-box">
             <div class="cneb-title">3. Descripción de la relación del estudiante con sus compañeros (aula, recreos y actividades) *</div>
             <div class="cneb-options" id="opts_relacion"></div>
@@ -673,42 +719,18 @@
 
         <h2>5. Estudiante y aprendizaje (Administrador — Todas las áreas)</h2>
         <div class="grid-1">
-          <label class="field">Matemática (calificación y logros)
-            <input type="text" name="area_matematica" placeholder="Ej. AD / Logró resolver..." />
-          </label>
-          <label class="field">Comunicación (calificación y logros)
-            <input type="text" name="area_comunicacion" />
-          </label>
-          <label class="field">Inglés (calificación y logros)
-            <input type="text" name="area_ingles" />
-          </label>
-          <label class="field">Arte y Cultura (calificación y logros)
-            <input type="text" name="area_arte" />
-          </label>
-          <label class="field">Ciencias Sociales (calificación y logros)
-            <input type="text" name="area_ciencias_sociales" />
-          </label>
-          <label class="field">Desarrollo Personal, Ciudadanía y Cívica - DPCC (calificación y logros)
-            <input type="text" name="area_dpcc" />
-          </label>
-          <label class="field">Educación Física (calificación y logros)
-            <input type="text" name="area_educacion_fisica" />
-          </label>
-          <label class="field">Educación Religiosa (calificación y logros)
-            <input type="text" name="area_educacion_religiosa" />
-          </label>
-          <label class="field">Ciencia y Tecnología (calificación y logros)
-            <input type="text" name="area_ciencia_tecnologia" />
-          </label>
-          <label class="field">Educación para el Trabajo - EPT (calificación y logros)
-            <input type="text" name="area_ept" />
-          </label>
-          <label class="field">Personal Social (calificación y logros)
-            <input type="text" name="area_personal_social" />
-          </label>
-          <label class="field">Otras áreas (calificación y logros)
-            <input type="text" name="area_otras" />
-          </label>
+          <label class="field">Matemática (calificación y logros) <input type="text" name="area_matematica" placeholder="Ej. AD / Logró resolver..." /></label>
+          <label class="field">Comunicación (calificación y logros) <input type="text" name="area_comunicacion" /></label>
+          <label class="field">Inglés (calificación y logros) <input type="text" name="area_ingles" /></label>
+          <label class="field">Arte y Cultura (calificación y logros) <input type="text" name="area_arte" /></label>
+          <label class="field">Ciencias Sociales (calificación y logros) <input type="text" name="area_ciencias_sociales" /></label>
+          <label class="field">Desarrollo Personal, Ciudadanía y Cívica - DPCC (calificación y logros) <input type="text" name="area_dpcc" /></label>
+          <label class="field">Educación Física (calificación y logros) <input type="text" name="area_educacion_fisica" /></label>
+          <label class="field">Educación Religiosa (calificación y logros) <input type="text" name="area_educacion_religiosa" /></label>
+          <label class="field">Ciencia y Tecnología (calificación y logros) <input type="text" name="area_ciencia_tecnologia" /></label>
+          <label class="field">Educación para el Trabajo - EPT (calificación y logros) <input type="text" name="area_ept" /></label>
+          <label class="field">Personal Social (calificación y logros) <input type="text" name="area_personal_social" /></label>
+          <label class="field">Otras áreas (calificación y logros) <input type="text" name="area_otras" /></label>
         </div>
 
         <h2>6. Nota de conducta (Administrador)</h2>
@@ -723,18 +745,61 @@
 
         <h2>7. Barreras y apoyos educativos (Administrador)</h2>
         <div class="grid-1">
-          <label class="field">Barrera educativa que enfrenta el estudiante
-            <textarea name="barrera_educativa"></textarea>
-          </label>
-          <label class="field">Apoyo educativo que requiere el estudiante
-            <textarea name="apoyo_educativo"></textarea>
-          </label>
+          <div class="admin-preset-box">
+            <div class="preset-header">
+              <strong>Barrera educativa que enfrenta el estudiante (5 ítems base + preselección)</strong>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="preset-badge" id="badge_barrera">Preseleccionado</span>
+                <button type="button" class="secondary" onclick="resuggestAdminSection('barrera')">Re-sugerir</button>
+              </div>
+            </div>
+            <div id="presets_barrera" class="preset-list"></div>
+            <div class="preset-add-row">
+              <input type="text" id="custom_input_barrera" placeholder="Agregar otra barrera educativa..." />
+              <button type="button" class="secondary" onclick="addCustomAdminItem('barrera')">Agregar</button>
+            </div>
+            <label class="field">Texto final (editable)
+              <textarea name="barrera_educativa" id="edit_barrera_educativa"></textarea>
+            </label>
+          </div>
+
+          <div class="admin-preset-box">
+            <div class="preset-header">
+              <strong>Apoyo educativo que requiere el estudiante (5 ítems base + preselección)</strong>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="preset-badge" id="badge_apoyo">Preseleccionado</span>
+                <button type="button" class="secondary" onclick="resuggestAdminSection('apoyo')">Re-sugerir</button>
+              </div>
+            </div>
+            <div id="presets_apoyo" class="preset-list"></div>
+            <div class="preset-add-row">
+              <input type="text" id="custom_input_apoyo" placeholder="Agregar otro apoyo educativo..." />
+              <button type="button" class="secondary" onclick="addCustomAdminItem('apoyo')">Agregar</button>
+            </div>
+            <label class="field">Texto final (editable)
+              <textarea name="apoyo_educativo" id="edit_apoyo_educativo"></textarea>
+            </label>
+          </div>
         </div>
 
         <h2>8. Recomendaciones para el nuevo grado (Administrador)</h2>
-        <label class="field">Recomendaciones
-          <textarea name="recomendaciones_nuevo_grado"></textarea>
-        </label>
+        <div class="admin-preset-box">
+          <div class="preset-header">
+            <strong>Recomendaciones (5 ítems base + preselección)</strong>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="preset-badge" id="badge_recomendacion">Preseleccionado</span>
+              <button type="button" class="secondary" onclick="resuggestAdminSection('recomendacion')">Re-sugerir</button>
+            </div>
+          </div>
+          <div id="presets_recomendacion" class="preset-list"></div>
+          <div class="preset-add-row">
+            <input type="text" id="custom_input_recomendacion" placeholder="Agregar otra recomendación..." />
+            <button type="button" class="secondary" onclick="addCustomAdminItem('recomendacion')">Agregar</button>
+          </div>
+          <label class="field">Texto final (editable)
+            <textarea name="recomendaciones_nuevo_grado" id="edit_recomendaciones_nuevo_grado"></textarea>
+          </label>
+        </div>
 
         <div class="actions">
           <button type="submit" id="saveEditBtn" class="success">Guardar cambios en Sheets</button>
@@ -778,23 +843,192 @@
       ]
     };
 
+    const ADMIN_PRESETS = {
+      barrera: {
+        textareaId: 'edit_barrera_educativa',
+        containerId: 'presets_barrera',
+        badgeId: 'badge_barrera',
+        items: [
+          { id: 'b1', text: 'Barrera pedagógica por dificultad de concentración o distracción en aula.', kw: ['concentr', 'distrae', 'atencion', 'debilidad'] },
+          { id: 'b2', text: 'Barrera socioemocional por baja tolerancia a la frustración o poca confianza.', kw: ['frustr', 'desanima', 'confianza', 'participar'] },
+          { id: 'b3', text: 'Barrera de autorregulación y convivencia en interacciones con pares.', kw: ['roce', 'discusion', 'conflicto', 'conducta', 'b', 'c'] },
+          { id: 'b4', text: 'Barrera de continuidad escolar por tardanzas o inasistencias.', kw: ['falta', 'tardanza', 'asistencia', 'ocasionalmente', 'casi nunca'] },
+          { id: 'b5', text: 'Barrera de acompañamiento familiar limitado en el seguimiento académico.', kw: ['familia', 'apoyo', 'no entiende', 'casi nunca'] }
+        ]
+      },
+      apoyo: {
+        textareaId: 'edit_apoyo_educativo',
+        containerId: 'presets_apoyo',
+        badgeId: 'badge_apoyo',
+        items: [
+          { id: 'a1', text: 'Consignas segmentadas, recordatorios visuales y pausas activas.', kw: ['concentr', 'distrae', 'atencion', 'recordar'] },
+          { id: 'a2', text: 'Acompañamiento cercano y refuerzo positivo ante retos académicos.', kw: ['frustr', 'confianza', 'pedir ayuda', 'debilidad'] },
+          { id: 'a3', text: 'Mediación tutorial, acuerdos de aula y trabajo en grupos pequeños.', kw: ['roce', 'discusion', 'grupos pequeños', 'conducta'] },
+          { id: 'a4', text: 'Monitoreo periódico de asistencia y coordinación con apoderados.', kw: ['falta', 'tardanza', 'asistencia', 'familia'] },
+          { id: 'a5', text: 'Asignación de roles de liderazgo, creatividad o apoyo entre pares.', kw: ['creativ', 'ideas', 'aprende rapido', 'responsable', 'ayuda', 'ad', 'a'] }
+        ]
+      },
+      recomendacion: {
+        textareaId: 'edit_recomendaciones_nuevo_grado',
+        containerId: 'presets_recomendacion',
+        badgeId: 'badge_recomendacion',
+        items: [
+          { id: 'r1', text: 'Aplicar evaluación diagnóstica al inicio del grado para focalizar logros.', kw: ['debilidad', 'concentr', 'b', 'c'] },
+          { id: 'r2', text: 'Mantener estrategias que potencien su autonomía, creatividad y liderazgo.', kw: ['responsable', 'creativ', 'organizarse', 'ad', 'a'] },
+          { id: 'r3', text: 'Incluir en seguimiento de tutoría para fortalecer confianza y convivencia.', kw: ['confianza', 'roce', 'discusion', 'afectacion'] },
+          { id: 'r4', text: 'Establecer compromisos de asistencia y puntualidad con la familia.', kw: ['falta', 'tardanza', 'asistencia', 'familia'] },
+          { id: 'r5', text: 'Promover actividades colaborativas con metas claras y retroalimentación oportuna.', kw: ['grupos', 'ayuda', 'esfuerza', 'participar'] }
+        ]
+      }
+    };
+
     const AREA_FIELDS = [
-      'area_matematica',
-      'area_comunicacion',
-      'area_ingles',
-      'area_arte',
-      'area_ciencias_sociales',
-      'area_dpcc',
-      'area_educacion_fisica',
-      'area_educacion_religiosa',
-      'area_ciencia_tecnologia',
-      'area_ept',
-      'area_personal_social',
-      'area_otras'
+      'area_matematica', 'area_comunicacion', 'area_ingles', 'area_arte',
+      'area_ciencias_sociales', 'area_dpcc', 'area_educacion_fisica',
+      'area_educacion_religiosa', 'area_ciencia_tecnologia', 'area_ept',
+      'area_personal_social', 'area_otras'
     ];
 
     let cloudRecords = [];
     let currentEditingRecord = null;
+    let adminPresetState = {
+      barrera: { selectedIds: new Set(), autoIds: new Set(), customItems: [] },
+      apoyo: { selectedIds: new Set(), autoIds: new Set(), customItems: [] },
+      recomendacion: { selectedIds: new Set(), autoIds: new Set(), customItems: [] }
+    };
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function getStudentContextForAdmin() {
+      const form = document.getElementById('editForm');
+      if (!form) return '';
+      const keys = [
+        'fortalezas', 'debilidades', 'relacion_companeros',
+        'asistencia', 'desc_asistencia', 'puntualidad', 'desc_puntualidad',
+        'justificacion', 'desc_justificacion', 'participacion', 'apoyo', 'afectacion',
+        'conducta_nota', 'conducta_descripcion', ...AREA_FIELDS
+      ];
+      return normalizeText(keys.map(k => form.elements[k]?.value || '').join(' '));
+    }
+
+    function computeAutoMatches(sectionKey, contextText) {
+      const cfg = ADMIN_PRESETS[sectionKey];
+      const hits = cfg.items
+        .filter(item => item.kw.some(k => contextText.includes(normalizeText(k))))
+        .map(item => item.id);
+      return hits.length ? hits.slice(0, 2) : [cfg.items[0].id];
+    }
+
+    function syncTextareaFromSection(sectionKey) {
+      const cfg = ADMIN_PRESETS[sectionKey];
+      const st = adminPresetState[sectionKey];
+      const ta = document.getElementById(cfg.textareaId);
+      if (!ta) return;
+
+      const lines = [];
+      cfg.items.forEach(item => {
+        if (st.selectedIds.has(item.id)) lines.push(`• ${item.text}`);
+      });
+      st.customItems.forEach((txt, idx) => {
+        const cid = `custom_${idx}`;
+        if (st.selectedIds.has(cid)) lines.push(`• ${txt}`);
+      });
+      ta.value = lines.join('\n');
+    }
+
+    function renderAdminSection(sectionKey) {
+      const cfg = ADMIN_PRESETS[sectionKey];
+      const st = adminPresetState[sectionKey];
+      const container = document.getElementById(cfg.containerId);
+      const badge = document.getElementById(cfg.badgeId);
+      if (!container) return;
+
+      const allItems = [
+        ...cfg.items.map(i => ({ id: i.id, text: i.text, isAuto: st.autoIds.has(i.id) })),
+        ...st.customItems.map((txt, idx) => ({ id: `custom_${idx}`, text: txt, isAuto: false }))
+      ];
+
+      container.innerHTML = allItems.map(item => {
+        const checked = st.selectedIds.has(item.id) ? 'checked' : '';
+        const autoClass = item.isAuto ? 'auto-hit' : '';
+        const tag = item.isAuto ? ' <small style="color:#1d4ed8; font-weight:600;">(sugerido)</small>' : '';
+        return `
+          <label class="preset-item ${autoClass}">
+            <input type="checkbox" data-section="${sectionKey}" data-id="${escapeHtml(item.id)}" ${checked} />
+            <span>${escapeHtml(item.text)}${tag}</span>
+          </label>
+        `;
+      }).join('');
+
+      if (badge) {
+        badge.textContent = `${st.selectedIds.size} seleccionado(s) · ${st.autoIds.size} sugerido(s)`;
+      }
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.id;
+          if (cb.checked) st.selectedIds.add(id);
+          else st.selectedIds.delete(id);
+          syncTextareaFromSection(sectionKey);
+          renderAdminSection(sectionKey);
+        });
+      });
+    }
+
+    function resuggestAdminSection(sectionKey) {
+      const ctx = getStudentContextForAdmin();
+      const hits = computeAutoMatches(sectionKey, ctx);
+      const st = adminPresetState[sectionKey];
+      st.autoIds = new Set(hits);
+      st.selectedIds = new Set(hits);
+      syncTextareaFromSection(sectionKey);
+      renderAdminSection(sectionKey);
+    }
+
+    function addCustomAdminItem(sectionKey) {
+      const input = document.getElementById(`custom_input_${sectionKey}`);
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      const st = adminPresetState[sectionKey];
+      const cid = `custom_${st.customItems.length}`;
+      st.customItems.push(val);
+      st.selectedIds.add(cid);
+      input.value = '';
+      syncTextareaFromSection(sectionKey);
+      renderAdminSection(sectionKey);
+    }
+
+    function initAdminPresetsForRecord(rec) {
+      const ctx = getStudentContextForAdmin();
+      ['barrera', 'apoyo', 'recomendacion'].forEach(sectionKey => {
+        const cfg = ADMIN_PRESETS[sectionKey];
+        const existingText = String(rec[cfg.textareaId.replace('edit_', '')] || '').trim();
+        const autoIds = computeAutoMatches(sectionKey, ctx);
+
+        adminPresetState[sectionKey] = {
+          selectedIds: new Set(),
+          autoIds: new Set(autoIds),
+          customItems: []
+        };
+
+        if (existingText) {
+          const normExisting = normalizeText(existingText);
+          cfg.items.forEach(item => {
+            if (normExisting.includes(normalizeText(item.text).slice(0, 28))) {
+              adminPresetState[sectionKey].selectedIds.add(item.id);
+            }
+          });
+          document.getElementById(cfg.textareaId).value = existingText;
+          renderAdminSection(sectionKey);
+        } else {
+          adminPresetState[sectionKey].selectedIds = new Set(autoIds);
+          syncTextareaFromSection(sectionKey);
+          renderAdminSection(sectionKey);
+        }
+      });
+    }
 
     function renderCnebOptions() {
       const map = [
@@ -906,13 +1140,11 @@
     async function fetchRecordsFromSheets() {
       const webhook = getWebhookUrl();
       if (!webhook) return null;
-
       const sep = webhook.includes('?') ? '&' : '?';
       const response = await fetch(`${webhook}${sep}t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store'
       });
-
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (!data.ok || !Array.isArray(data.records)) {
@@ -955,10 +1187,6 @@
       const numH = fd.get('num_hermanos') ?? '';
       const lugarH = String(numH) === '0' ? '0' : (fd.get('lugar_hermanos') ?? '');
 
-      const fortalezas = composeCnebField('fortalezas', 'extra_fortalezas');
-      const debilidades = composeCnebField('debilidades', 'extra_debilidades');
-      const relacion = composeCnebField('relacion', 'extra_relacion');
-
       const base = {
         id: 'F-' + Date.now(),
         fecha: new Date().toLocaleString('es-PE'),
@@ -980,9 +1208,9 @@
         obs_afectacion: (fd.get('obs_afectacion') || '').trim(),
         apoyo: fd.get('apoyo') || '',
         obs_apoyo: (fd.get('obs_apoyo') || '').trim(),
-        fortalezas,
-        debilidades,
-        relacion_companeros: relacion,
+        fortalezas: composeCnebField('fortalezas', 'extra_fortalezas'),
+        debilidades: composeCnebField('debilidades', 'extra_debilidades'),
+        relacion_companeros: composeCnebField('relacion', 'extra_relacion'),
         asistencia: fd.get('asistencia') || '',
         desc_asistencia: (fd.get('desc_asistencia') || '').trim(),
         puntualidad: fd.get('puntualidad') || '',
@@ -1038,29 +1266,18 @@
       const statusEl = document.getElementById('formStatus');
       const data = collectFormData();
 
-      if (!/^\d{8}$/.test(data.dni)) {
-        alert('El DNI debe tener exactamente 8 números.');
-        return;
-      }
-      if (!data.vive_con) {
-        alert('Seleccione al menos una opción en "El estudiante vive con".');
-        return;
-      }
+      if (!/^\d{8}$/.test(data.dni)) return alert('El DNI debe tener exactamente 8 números.');
+      if (!data.vive_con) return alert('Seleccione al menos una opción en "El estudiante vive con".');
       if (!data.fortalezas || !data.debilidades || !data.relacion_companeros) {
-        alert('Seleccione al menos una opción CNEB (o escriba un detalle) en Fortalezas, Debilidades y Relación con compañeros.');
-        return;
+        return alert('Seleccione al menos una opción CNEB (o escriba un detalle) en Fortalezas, Debilidades y Relación con compañeros.');
       }
       const numH = parseInt(data.num_hermanos, 10);
       const lugH = parseInt(data.lugar_hermanos, 10);
       if (numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
-        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
-        return;
+        return alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando...';
-      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Enviando...'; }
       statusEl.style.color = '#1b4f72';
       statusEl.textContent = 'Enviando ficha, por favor espere...';
 
@@ -1072,20 +1289,14 @@
       try {
         cloudOk = await postRecordToSheets(data);
         statusEl.style.color = cloudOk ? '#15803d' : '#b45309';
-        statusEl.textContent = cloudOk
-          ? '¡Ficha enviada con satisfacción!'
-          : 'Guardado solo en este navegador (falta configurar el Webhook).';
+        statusEl.textContent = cloudOk ? '¡Ficha enviada con satisfacción!' : 'Guardado solo en este navegador.';
       } catch (err) {
         cloudOk = false;
         statusEl.style.color = '#b45309';
         statusEl.textContent = 'Guardado localmente; no se pudo confirmar el envío a Google Sheets.';
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Guardar y enviar ficha';
-      }
-
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Guardar y enviar ficha'; }
       form.reset();
       syncSiblingOrder('formNumHermanos', 'formLugarHermanos');
       showSuccessModal(data, cloudOk);
@@ -1108,15 +1319,14 @@
         'recomendaciones_nuevo_grado'
       ];
       fields.forEach(name => {
-        if (form.elements[name]) {
-          form.elements[name].value = rec[name] ?? '';
-        }
+        if (form.elements[name]) form.elements[name].value = rec[name] ?? '';
       });
       syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
       document.getElementById('editMeta').textContent =
         `ID: ${rec.id || '-'} | Enviado: ${rec.fecha || '-'}${rec.actualizado_en ? ' | Actualizado: ' + rec.actualizado_en : ''}`;
       document.getElementById('editStatus').textContent = '';
       document.getElementById('editModal').classList.remove('hidden');
+      initAdminPresetsForRecord(rec);
     }
 
     function closeEditModal() {
@@ -1143,15 +1353,11 @@
       const statusEl = document.getElementById('editStatus');
       const updated = collectEditFormData();
 
-      if (!/^\d{8}$/.test(updated.dni || '')) {
-        alert('El DNI debe tener exactamente 8 números.');
-        return;
-      }
+      if (!/^\d{8}$/.test(updated.dni || '')) return alert('El DNI debe tener exactamente 8 números.');
       const numH = parseInt(updated.num_hermanos, 10);
       const lugH = parseInt(updated.lugar_hermanos, 10);
       if (!isNaN(numH) && numH > 0 && (isNaN(lugH) || lugH < 1 || lugH > numH)) {
-        alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
-        return;
+        return alert(`El lugar que ocupa debe estar entre 1 y ${numH}.`);
       }
 
       btn.disabled = true;
@@ -1172,9 +1378,7 @@
       try {
         const ok = await postRecordToSheets(updated);
         statusEl.style.color = ok ? '#15803d' : '#b45309';
-        statusEl.textContent = ok
-          ? 'Cambios guardados y enviados a Google Sheets.'
-          : 'Guardado localmente (configure el Webhook para sincronizar).';
+        statusEl.textContent = ok ? 'Cambios guardados y enviados a Google Sheets.' : 'Guardado localmente.';
       } catch (err) {
         statusEl.style.color = '#b45309';
         statusEl.textContent = 'Guardado localmente; error al sincronizar con Sheets.';
@@ -1185,20 +1389,12 @@
       renderAdminTable(statusEl.textContent);
     }
 
-    function downloadEditedWord() {
-      downloadWordFromData(collectEditFormData());
-    }
-
-    function printEditedRecord() {
-      printRecord(collectEditFormData());
-    }
+    function downloadEditedWord() { downloadWordFromData(collectEditFormData()); }
+    function printEditedRecord() { printRecord(collectEditFormData()); }
 
     function escapeHtml(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function buildWordHTML(d) {
@@ -1234,9 +1430,9 @@
           </table>
           <h3>ESTUDIANTE</h3>
           <table>
-            <tr><td><b>Fortalezas, cualidades o intereses:</b><br/>${esc(d.fortalezas)}</td></tr>
-            <tr><td><b>Debilidades, limitaciones o necesidades:</b><br/>${esc(d.debilidades)}</td></tr>
-            <tr><td><b>Relación con compañeros:</b><br/>${esc(d.relacion_companeros)}</td></tr>
+            <tr><td><b>Fortalezas, cualidades o intereses:</b><br/>${esc(d.fortalezas).replace(/\n/g, '<br/>')}</td></tr>
+            <tr><td><b>Debilidades, limitaciones o necesidades:</b><br/>${esc(d.debilidades).replace(/\n/g, '<br/>')}</td></tr>
+            <tr><td><b>Relación con compañeros:</b><br/>${esc(d.relacion_companeros).replace(/\n/g, '<br/>')}</td></tr>
           </table>
           <h3>ESTUDIANTE Y APRENDIZAJE</h3>
           <table>
@@ -1268,12 +1464,12 @@
           </table>
           <h3>BARRERAS Y APOYOS EDUCATIVOS</h3>
           <table>
-            <tr><td><b>Barrera educativa que enfrenta el estudiante:</b><br/>${esc(d.barrera_educativa)}</td></tr>
-            <tr><td><b>Apoyo educativo que requiere el estudiante:</b><br/>${esc(d.apoyo_educativo)}</td></tr>
+            <tr><td><b>Barrera educativa que enfrenta el estudiante:</b><br/>${esc(d.barrera_educativa).replace(/\n/g, '<br/>')}</td></tr>
+            <tr><td><b>Apoyo educativo que requiere el estudiante:</b><br/>${esc(d.apoyo_educativo).replace(/\n/g, '<br/>')}</td></tr>
           </table>
           <h3>RECOMENDACIONES PARA EL NUEVO GRADO</h3>
           <table>
-            <tr><td>${esc(d.recomendaciones_nuevo_grado)}</td></tr>
+            <tr><td>${esc(d.recomendaciones_nuevo_grado).replace(/\n/g, '<br/>')}</td></tr>
           </table>
         </body></html>`;
     }
@@ -1291,10 +1487,7 @@
 
     function downloadCurrentWord() {
       const data = collectFormData();
-      if (!data.nombres_apellidos) {
-        alert('Complete al menos Nombres y apellidos.');
-        return;
-      }
+      if (!data.nombres_apellidos) return alert('Complete al menos Nombres y apellidos.');
       downloadWordFromData(data);
     }
 
