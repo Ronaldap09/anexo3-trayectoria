@@ -86,6 +86,28 @@
       border-radius: 8px;
       background: #f8fafc;
     }
+    .cneb-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cneb-title { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+    .cneb-options { display: flex; flex-direction: column; gap: 6px; }
+    .cneb-options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
     @media (max-width: 680px) {
       .pair-row { grid-template-columns: 1fr; }
     }
@@ -99,7 +121,7 @@
       font-family: inherit;
       background: #fff;
     }
-    textarea { min-height: 76px; resize: vertical; }
+    textarea { min-height: 70px; resize: vertical; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
     th, td { border: 1px solid var(--border); padding: 9px 10px; vertical-align: top; text-align: left; }
     th { background: #f8fafc; color: var(--primary); }
@@ -175,7 +197,7 @@
       </div>
 
       <div class="notice">
-        <strong>Privacidad:</strong> Responda con sinceridad. Los datos se enviarán directamente al registro de su docente; además puede descargar una copia al finalizar.
+        <strong>Privacidad:</strong> Responda con sinceridad. Puede marcar una o más opciones alineadas al CNEB y, si desea, agregar un detalle breve al final.
       </div>
 
       <form id="fichaForm" onsubmit="handleSubmit(event)">
@@ -311,20 +333,34 @@
           </tbody>
         </table>
 
-        <h2>ESTUDIANTE</h2>
+        <h2>ESTUDIANTE (Selección rápida CNEB)</h2>
         <div class="grid-1">
-          <label class="field">
-            Fortalezas, cualidades o intereses destacados durante el año escolar *
-            <textarea name="fortalezas" required></textarea>
-          </label>
-          <label class="field">
-            Debilidades, limitaciones, o necesidades (emocionales, físicas u otras) identificadas en el estudiante *
-            <textarea name="debilidades" required></textarea>
-          </label>
-          <label class="field">
-            Descripción de la relación del estudiante con sus compañeros en el aula, los recreos, y otras actividades. *
-            <textarea name="relacion_companeros" required></textarea>
-          </label>
+          <!-- 1. Fortalezas -->
+          <div class="cneb-box">
+            <div class="cneb-title">1. Fortalezas, cualidades o intereses destacados durante el año escolar *</div>
+            <div class="cneb-options" id="opts_fortalezas"></div>
+            <label class="field">Detalle adicional (opcional)
+              <input type="text" id="extra_fortalezas" placeholder="Ej. Le gusta exponer, dibujar o participar en ferias..." />
+            </label>
+          </div>
+
+          <!-- 2. Debilidades -->
+          <div class="cneb-box">
+            <div class="cneb-title">2. Debilidades, limitaciones o necesidades identificadas en el estudiante *</div>
+            <div class="cneb-options" id="opts_debilidades"></div>
+            <label class="field">Detalle adicional (opcional)
+              <input type="text" id="extra_debilidades" placeholder="Ej. Requiere más tiempo en lectura o apoyo en casa..." />
+            </label>
+          </div>
+
+          <!-- 3. Relación con compañeros -->
+          <div class="cneb-box">
+            <div class="cneb-title">3. Descripción de la relación del estudiante con sus compañeros (aula, recreos y actividades) *</div>
+            <div class="cneb-options" id="opts_relacion"></div>
+            <label class="field">Detalle adicional (opcional)
+              <input type="text" id="extra_relacion" placeholder="Ej. Se integra mejor en grupos pequeños..." />
+            </label>
+          </div>
         </div>
 
         <h2>REPORTE DE ASISTENCIA Y PUNTUALIDAD</h2>
@@ -718,6 +754,30 @@
 
     const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwo9af7bTKnRd0Oim9VI6i9PzkK8HQvraZtXzBnN-oI22QULNn5p2n7ajoxikLc1zbu/exec';
 
+    const CNEB_OPTIONS = {
+      fortalezas: [
+        'Comprende textos y se expresa con claridad según el estándar de su ciclo (Comunicación).',
+        'Resuelve problemas y justifica procedimientos matemáticos con autonomía (Matemática).',
+        'Indaga, formula hipótesis y argumenta con evidencias científicas o tecnológicas (CyT).',
+        'Gestiona su aprendizaje de forma autónoma: organiza metas, tiempos y revisa sus avances (Transversal).',
+        'Muestra creatividad, interés artístico, deportivo o emprendedor en proyectos escolares.'
+      ],
+      debilidades: [
+        'Dificultad en comprensión lectora inferencial, ortografía o producción de textos.',
+        'Requiere refuerzo en razonamiento matemático, operaciones o resolución de problemas.',
+        'Limitaciones para sostener la atención, planificar tareas o culminar actividades a tiempo.',
+        'Necesita mayor regulación emocional ante frustraciones, exámenes o cambios de rutina.',
+        'Brecha de acompañamiento o recursos en casa para consolidar los estándares del grado.'
+      ],
+      relacion: [
+        'Convive de forma democrática, respeta normas y valora la diversidad (Convivencia - CNEB).',
+        'Trabaja cooperativamente en equipo, asume roles y aporta al logro común.',
+        'Muestra empatía, escucha activa y brinda apoyo solidario a sus compañeros.',
+        'Se comunica con cordialidad, aunque prefiere grupos pequeños o actividades guiadas.',
+        'Requiere mediación docente para resolver conflictos o prevenir conductas disruptivas.'
+      ]
+    };
+
     const AREA_FIELDS = [
       'area_matematica',
       'area_comunicacion',
@@ -735,6 +795,33 @@
 
     let cloudRecords = [];
     let currentEditingRecord = null;
+
+    function renderCnebOptions() {
+      const map = [
+        { key: 'fortalezas', target: 'opts_fortalezas' },
+        { key: 'debilidades', target: 'opts_debilidades' },
+        { key: 'relacion', target: 'opts_relacion' }
+      ];
+      map.forEach(({ key, target }) => {
+        const box = document.getElementById(target);
+        if (!box) return;
+        box.innerHTML = CNEB_OPTIONS[key].map((txt, i) => `
+          <label>
+            <input type="checkbox" name="cneb_${key}" value="${escapeHtml(txt)}" id="cneb_${key}_${i}" />
+            <span>${escapeHtml(txt)}</span>
+          </label>
+        `).join('');
+      });
+    }
+
+    function composeCnebField(key, extraId) {
+      const checked = Array.from(document.querySelectorAll(`input[name="cneb_${key}"]:checked`))
+        .map(el => el.value.trim());
+      const extra = (document.getElementById(extraId)?.value || '').trim();
+      const parts = [...checked];
+      if (extra) parts.push(`Detalle: ${extra}`);
+      return parts.join(' | ');
+    }
 
     function onlyDigits(el, maxLen = 8) {
       el.value = el.value.replace(/\D+/g, '').slice(0, maxLen);
@@ -868,6 +955,10 @@
       const numH = fd.get('num_hermanos') ?? '';
       const lugarH = String(numH) === '0' ? '0' : (fd.get('lugar_hermanos') ?? '');
 
+      const fortalezas = composeCnebField('fortalezas', 'extra_fortalezas');
+      const debilidades = composeCnebField('debilidades', 'extra_debilidades');
+      const relacion = composeCnebField('relacion', 'extra_relacion');
+
       const base = {
         id: 'F-' + Date.now(),
         fecha: new Date().toLocaleString('es-PE'),
@@ -889,9 +980,9 @@
         obs_afectacion: (fd.get('obs_afectacion') || '').trim(),
         apoyo: fd.get('apoyo') || '',
         obs_apoyo: (fd.get('obs_apoyo') || '').trim(),
-        fortalezas: (fd.get('fortalezas') || '').trim(),
-        debilidades: (fd.get('debilidades') || '').trim(),
-        relacion_companeros: (fd.get('relacion_companeros') || '').trim(),
+        fortalezas,
+        debilidades,
+        relacion_companeros: relacion,
         asistencia: fd.get('asistencia') || '',
         desc_asistencia: (fd.get('desc_asistencia') || '').trim(),
         puntualidad: fd.get('puntualidad') || '',
@@ -953,6 +1044,10 @@
       }
       if (!data.vive_con) {
         alert('Seleccione al menos una opción en "El estudiante vive con".');
+        return;
+      }
+      if (!data.fortalezas || !data.debilidades || !data.relacion_companeros) {
+        alert('Seleccione al menos una opción CNEB (o escriba un detalle) en Fortalezas, Debilidades y Relación con compañeros.');
         return;
       }
       const numH = parseInt(data.num_hermanos, 10);
@@ -1282,6 +1377,8 @@
         loadFromSheetsAndRender();
       }
     }
+
+    renderCnebOptions();
   </script>
 </body>
 </html>
