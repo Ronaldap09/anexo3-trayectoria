@@ -1343,10 +1343,10 @@ function normalizeSeccion(val) {
 
   // Corrección específica para que no salga "—" en Sección
   const seccionRaw = pickField(rec, ['seccion', 'Seccion', 'SECCION', 'seccion_cursada', 'sec']);
-  const seccionNorm = normalizeSeccion(seccionRaw);
-  if (form.elements.seccion) {
-    form.elements.seccion.value = seccionNorm;
-  }
+const seccionNorm = normalizeSeccion(seccionRaw);
+if (form.elements.seccion) {
+  form.elements.seccion.value = seccionNorm;
+}
 
   syncSiblingOrder('editNumHermanos', 'editLugarHermanos', rec.lugar_hermanos ?? '');
   document.getElementById('editMeta').textContent =
